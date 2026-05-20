@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+body{margin:0;padding:24px;background:var(--color-bg);display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.tg{display:inline-flex;background:rgba(64,64,64,0.08);border-radius:20px;padding:2px}
+.o{padding:6px 14px;border-radius:18px;font:500 12px var(--font-ui);cursor:pointer;color:var(--color-text-secondary);border:none;background:transparent}
+.o.active{background:#00929F;color:#fff}
+.empty{background:#fff;border:0.5px solid var(--color-border);border-radius:8px;padding:32px 40px;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--color-text-muted)}
+.empty svg{stroke:#00929F;fill:none;stroke-width:1.5}
+</style></head>
+<body>
+<div class="tg">
+  <button class="o active">RED II/III</button>
+  <button class="o">Japanese MoE</button>
+</div>
+<div class="empty">
+  <svg width="32" height="32" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+  <div style="font-size:13px">Select a location to begin</div>
+</div>
+</body></html>

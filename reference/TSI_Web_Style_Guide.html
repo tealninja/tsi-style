@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TSI Web Style Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+/* ================================================================
+   TSI WEB STYLE GUIDE
+   Single-file HTML reference for dashboards & Squarespace website
+   Read this before building any TSI web property.
+   ================================================================ */
+
+/* ── CSS CUSTOM PROPERTIES — copy this block into every dashboard ── */
+:root {
+  /* Brand */
+  --tsi-deep-blue:   rgb(25,68,108);     /* #19446C — headings, nav, primary data */
+  --tsi-charcoal:    rgb(64,64,64);      /* #404040 — body text, borders, labels  */
+  --tsi-teal:        rgb(0,146,159);     /* #00929F — logo, icons, thick accents  */
+  --tsi-sage:        rgb(128,152,72);    /* #809848 — logo leaf, organic contexts */
+  --tsi-warm-white:  rgb(250,248,244);   /* #FAF8F4 — light mode page bg          */
+  --tsi-dried-wood:  rgb(234,222,134);   /* #EADE86 — hero accent, dark slides    */
+  --tsi-deep-slate:  rgb(18,26,36);      /* #121A24 — dark mode bg                */
+  --tsi-gray:        rgb(100,100,100);   /* #646464 — secondary text, captions    */
+  --tsi-amber:       rgb(196,162,48);    /* #C4A230 — warning                     */
+  --tsi-coral:       rgb(192,82,52);     /* #C05234 — error                       */
+  --tsi-succ-green:  rgb(110,140,52);    /* #6E8C34 — success/positive            */
+  --tsi-crit-red:    rgb(139,26,10);     /* #8B1A0A — risk matrix critical        */
+  --tsi-teal-dark:   rgb(0,186,200);     /* #00BAC8 — teal lifted for dark mode   */
+
+  /* Semantic — light mode */
+  --color-bg:              rgb(250,248,244);
+  --color-surface:         rgb(255,255,255);
+  --color-border:          rgba(64,64,64,0.12);
+  --color-border-mid:      rgba(64,64,64,0.25);
+  --color-text-primary:    rgb(64,64,64);
+  --color-text-secondary:  rgb(100,100,100);
+  --color-text-muted:      rgb(150,150,150);
+  --color-heading:         rgb(25,68,108);
+  --color-accent:          rgb(0,146,159);
+  --color-accent-warm:     rgb(234,222,134);
+  --color-info:            rgb(0,162,176);
+  --color-success:         rgb(110,140,52);
+  --color-warning:         rgb(196,162,48);
+  --color-error:           rgb(192,82,52);
+
+  /* Fonts */
+  --font-ui:      'Inter', Aptos, system-ui, sans-serif;
+  --font-display: 'DM Serif Display', 'Aptos Display', Georgia, serif;
+  --font-mono:    'Aptos Mono', 'Cascadia Mono', 'Courier New', monospace;
+
+  /* Type scale */
+  --text-display:  42px;
+  --text-h1:       28px;
+  --text-h2:       20px;
+  --text-h3:       15px;
+  --text-body:     15px;
+  --text-small:    13px;
+  --text-label:    11px;
+  --text-hero:     48px;
+
+  /* Spacing — 4px grid */
+  --sp-1:  4px;
+  --sp-2:  8px;
+  --sp-3:  16px;
+  --sp-4:  24px;
+  --sp-5:  40px;
+  --sp-6:  64px;
+
+  /* Layout */
+  --header-h:   48px;
+  --sidebar-w:  280px;
+  --radius-sm:  4px;
+  --radius-md:  6px;
+  --radius-lg:  8px;
+  --transition: 150ms ease;
+
+  /* Auth flag — flip to 1 to enable save/export/multi-scenario UI */
+  --auth-enabled: 0;
+}
+
+/* Dark mode overrides */
+[data-theme="dark"] {
+  --color-bg:             rgb(18,26,36);
+  --color-surface:        rgb(26,38,52);
+  --color-border:         rgba(255,255,255,0.08);
+  --color-border-mid:     rgba(255,255,255,0.16);
+  --color-text-primary:   rgba(255,255,255,0.87);
+  --color-text-secondary: rgba(255,255,255,0.55);
+  --color-text-muted:     rgba(255,255,255,0.35);
+  --color-heading:        rgb(0,186,200);
+  --color-accent:         rgb(0,186,200);
+  --color-accent-warm:    rgb(234,222,134);
+}
+
+/* ── Doc chrome ─────────────────────────────────────────────────── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-ui);
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  transition: background var(--transition), color var(--transition);
+}
+
+/* ── Navigation ─────────────────────────────────────────────────── */
+.doc-nav {
+  position: fixed; top: 0; left: 0; width: 220px; height: 100vh;
+  background: var(--tsi-deep-blue);
+  overflow-y: auto; padding: 20px 0; z-index: 100;
+}
+.doc-nav-logo { padding: 0 18px 18px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 10px; }
+.doc-nav-logo-text { font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.5); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 6px; }
+.doc-nav a { display: block; padding: 5px 18px; font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.55); text-decoration: none; transition: color var(--transition); }
+.doc-nav a:hover, .doc-nav a.active { color: #fff; }
+.nav-section { font-size: 10px; font-weight: 600; color: rgba(255,255,255,0.28); text-transform: uppercase; letter-spacing: 0.08em; padding: 14px 18px 3px; }
+.nav-toggle { position: fixed; top: 10px; left: 228px; background: var(--tsi-deep-blue); color: rgba(255,255,255,0.7); border: none; padding: 6px 10px; font-size: 12px; cursor: pointer; border-radius: 0 4px 4px 0; z-index: 101; }
+
+/* ── Main content ───────────────────────────────────────────────── */
+.doc-main { margin-left: 220px; padding: 48px 56px 80px; max-width: 980px; }
+
+/* ── Section structure ──────────────────────────────────────────── */
+.section { margin-bottom: 64px; scroll-margin-top: 24px; }
+.section-title {
+  font-family: var(--font-display); font-size: 28px; font-weight: 400;
+  color: var(--color-heading); margin-bottom: 6px; padding-bottom: 10px;
+  border-bottom: 2px solid var(--tsi-teal);
+}
+.section-desc { font-size: 14px; color: var(--color-text-secondary); margin-bottom: 28px; line-height: 1.6; }
+.subsection { margin-bottom: 36px; }
+.subsection-title { font-size: 11px; font-weight: 600; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 14px; }
+
+/* ── Utilities ──────────────────────────────────────────────────── */
+.code { font-family: var(--font-mono); font-size: 12px; background: rgba(0,146,159,0.1); color: var(--tsi-teal); padding: 2px 6px; border-radius: 3px; }
+pre { background: rgb(18,26,36); color: rgba(255,255,255,0.85); border-radius: var(--radius-lg); padding: 16px 20px; font-family: var(--font-mono); font-size: 12px; line-height: 1.65; overflow-x: auto; margin: 10px 0; }
+.label-row { font-size: 11px; color: var(--color-text-muted); margin-top: 6px; font-style: italic; }
+.demo-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 10px; }
+.spacer-sm { height: 16px; }
+.spacer-md { height: 28px; }
+.rule { border: none; border-top: 0.5px solid var(--color-border); margin: 28px 0; }
+.note { font-size: 13px; color: var(--color-text-secondary); background: rgba(0,146,159,0.06); border-left: 3px solid var(--tsi-teal); padding: 10px 14px; border-radius: 0 var(--radius-md) var(--radius-md) 0; margin: 12px 0; }
+.sq-note { font-size: 13px; color: var(--color-text-secondary); background: rgba(128,152,72,0.07); border-left: 3px solid var(--tsi-sage); padding: 10px 14px; border-radius: 0 var(--radius-md) var(--radius-md) 0; margin: 12px 0; }
+
+/* ── Color swatches ─────────────────────────────────────────────── */
+.swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px,1fr)); gap: 10px; }
+.swatch { border-radius: var(--radius-lg); overflow: hidden; border: 0.5px solid var(--color-border); }
+.swatch-block { height: 52px; }
+.swatch-info { padding: 8px 10px; background: var(--color-surface); }
+.swatch-name { font-size: 12px; font-weight: 500; color: var(--color-text-primary); }
+.swatch-hex  { font-family: var(--font-mono); font-size: 10px; color: var(--color-text-muted); margin-top: 1px; }
+.swatch-role { font-size: 10px; color: var(--color-text-secondary); margin-top: 3px; line-height: 1.3; }
+
+/* ── Type specimens ─────────────────────────────────────────────── */
+.type-table { width: 100%; border-collapse: collapse; }
+.type-table td { padding: 10px 12px; border-bottom: 0.5px solid var(--color-border); vertical-align: middle; }
+.type-table tr:last-child td { border-bottom: none; }
+.type-meta { font-family: var(--font-mono); font-size: 11px; color: var(--color-text-muted); width: 220px; line-height: 1.5; }
+.type-sample { font-size: 14px; }
+
+/* ── Spacing scale ──────────────────────────────────────────────── */
+.space-row { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
+.space-bar { height: 8px; background: var(--tsi-teal); border-radius: 2px; opacity: 0.6; }
+.space-label { font-family: var(--font-mono); font-size: 11px; color: var(--color-text-muted); width: 140px; flex-shrink: 0; }
+.space-desc { font-size: 11px; color: var(--color-text-secondary); }
+
+/* ── Components ─────────────────────────────────────────────────── */
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 16px; border-radius: var(--radius-md);
+  font-family: var(--font-ui); font-size: 13px; font-weight: 500;
+  cursor: pointer; transition: all var(--transition);
+  border: 0.5px solid transparent; white-space: nowrap;
+  text-decoration: none;
+}
+.btn-primary   { background: var(--tsi-deep-blue); color: #fff; border-color: var(--tsi-deep-blue); }
+.btn-primary:hover { background: rgb(20,55,88); }
+.btn-secondary { background: var(--color-surface); color: var(--tsi-deep-blue); border-color: var(--tsi-deep-blue); }
+.btn-secondary:hover { background: rgba(25,68,108,0.06); }
+.btn-ghost     { background: transparent; color: var(--tsi-teal); border-color: transparent; }
+.btn-ghost:hover { background: rgba(0,146,159,0.08); }
+.btn-destructive { background: var(--tsi-coral); color: #fff; border-color: var(--tsi-coral); }
+.btn-destructive:hover { background: rgb(160,68,42); }
+.btn:active { transform: scale(0.98); }
+
+/* Inputs */
+.input-group { display: flex; flex-direction: column; gap: 4px; }
+.input-label { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.05em; }
+.input, .select {
+  height: 36px; padding: 0 10px; border-radius: var(--radius-md);
+  border: 1px solid rgb(200,198,194); background: var(--color-surface);
+  font-family: var(--font-ui); font-size: 13px; color: var(--color-text-primary);
+  outline: none; transition: border-color var(--transition), box-shadow var(--transition);
+  width: 100%;
+}
+.input:focus, .select:focus { border-color: var(--tsi-teal); box-shadow: 0 0 0 3px rgba(0,146,159,0.15); }
+.select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23646464'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; padding-right: 28px; }
+.slider-row { display: flex; align-items: center; gap: 10px; }
+.slider { flex: 1; accent-color: var(--tsi-teal); }
+.slider-val { font-family: var(--font-mono); font-size: 13px; font-weight: 500; color: var(--tsi-deep-blue); min-width: 44px; text-align: right; }
+.toggle-group { display: inline-flex; background: rgba(64,64,64,0.08); border-radius: 20px; padding: 2px; }
+.toggle-opt { padding: 5px 14px; border-radius: 18px; font-size: 12px; font-weight: 500; cursor: pointer; color: var(--color-text-secondary); transition: all var(--transition); border: none; background: transparent; font-family: var(--font-ui); }
+.toggle-opt.active { background: var(--tsi-teal); color: #fff; }
+
+/* Cards */
+.card { background: var(--color-surface); border-radius: var(--radius-lg); border: 0.5px solid var(--color-border); padding: var(--sp-3); }
+.card-lg { padding: var(--sp-4); }
+
+/* KPI tiles */
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px,1fr)); gap: 10px; }
+.kpi { background: var(--color-surface); border-radius: var(--radius-lg); border: 0.5px solid var(--color-border); padding: 14px 16px; border-left-width: 3px; }
+.kpi-neutral { border-left-color: var(--tsi-teal); }
+.kpi-positive { border-left-color: var(--tsi-succ-green); }
+.kpi-caution  { border-left-color: var(--tsi-amber); }
+.kpi-flag     { border-left-color: var(--tsi-coral); }
+.kpi-label { font-size: 11px; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 5px; }
+.kpi-value { font-family: var(--font-mono); font-size: 26px; font-weight: 500; color: var(--color-heading); line-height: 1.1; }
+.kpi-sub   { font-size: 11px; color: var(--color-text-muted); margin-top: 4px; }
+
+/* Badges */
+.badge { display: inline-flex; align-items: center; font-size: 11px; font-weight: 500; padding: 3px 8px; border-radius: var(--radius-sm); }
+.badge-info    { background: rgba(0,162,176,0.12);  color: rgb(0,100,110); }
+.badge-success { background: rgba(110,140,52,0.12); color: rgb(60,90,20); }
+.badge-warning { background: rgba(196,162,48,0.12); color: rgb(120,100,10); }
+.badge-error   { background: rgba(192,82,52,0.12);  color: rgb(130,50,20); }
+
+/* Tooltip */
+.tooltip-demo { display: inline-block; background: var(--tsi-deep-blue); color: #fff; border-radius: var(--radius-sm); padding: 6px 10px; font-size: 13px; }
+.tooltip-sub  { font-size: 10px; opacity: 0.65; }
+
+/* Empty state */
+.empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 40px 20px; color: var(--color-text-muted); text-align: center; }
+.empty-icon { width: 32px; height: 32px; stroke: var(--tsi-teal); fill: none; stroke-width: 1.5; }
+.empty-text { font-size: 13px; }
+
+/* ── Layout preview ─────────────────────────────────────────────── */
+.layout-preview { border: 0.5px solid var(--color-border-mid); border-radius: var(--radius-lg); overflow: hidden; font-size: 11px; }
+.lp-header { height: 36px; background: var(--tsi-deep-blue); display: flex; align-items: center; justify-content: space-between; padding: 0 12px; }
+.lp-logo-placeholder { width: 36px; height: 14px; background: rgba(255,255,255,0.7); border-radius: 2px; }
+.lp-title { color: rgba(255,255,255,0.85); font-size: 11px; font-weight: 500; }
+.lp-controls { display: flex; gap: 8px; align-items: center; }
+.lp-link { font-size: 9px; color: rgba(255,255,255,0.45); }
+.lp-toggle-pill { width: 28px; height: 14px; background: rgba(255,255,255,0.2); border-radius: 7px; }
+.lp-body { display: flex; min-height: 260px; background: var(--color-bg); }
+.lp-sidebar { width: 110px; flex-shrink: 0; background: var(--color-surface); border-right: 0.5px solid var(--color-border); padding: 10px 8px; display: flex; flex-direction: column; }
+.lp-sidebar-id { font-size: 9px; font-weight: 600; color: var(--tsi-teal); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; }
+.lp-ctrl { height: 7px; background: var(--color-border); border-radius: 2px; margin-bottom: 5px; }
+.lp-ctrl-w { width: 90%; } .lp-ctrl-m { width: 70%; } .lp-ctrl-s { width: 50%; }
+.lp-run-btn { margin-top: auto; height: 18px; background: var(--tsi-deep-blue); border-radius: 3px; }
+.lp-main { flex: 1; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.lp-kpi-row { display: flex; gap: 6px; }
+.lp-kpi { flex: 1; height: 34px; background: var(--color-surface); border-radius: 4px; border: 0.5px solid var(--color-border); border-left: 2px solid var(--tsi-teal); }
+.lp-kpi:nth-child(2) { border-left-color: var(--tsi-succ-green); }
+.lp-kpi:nth-child(3) { border-left-color: var(--tsi-amber); }
+.lp-chart { flex: 1; background: var(--color-surface); border-radius: 4px; border: 0.5px solid var(--color-border); display: flex; align-items: center; justify-content: center; color: var(--color-text-muted); font-size: 10px; }
+.lp-tsi-intel { padding: 8px; font-size: 9px; font-weight: 600; color: rgba(255,255,255,0.35); letter-spacing: 0.05em; display: flex; align-items: center; gap: 4px; border-top: 1px solid rgba(255,255,255,0.06); margin-top: auto; }
+.lp-tsi-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--tsi-teal); }
+
+/* ── Header preview ─────────────────────────────────────────────── */
+.header-preview { background: var(--tsi-deep-blue); height: 48px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; border-radius: var(--radius-lg); gap: 16px; }
+.hp-right { display: flex; gap: 14px; align-items: center; }
+.hp-link { font-size: 11px; color: rgba(255,255,255,0.45); cursor: pointer; font-family: var(--font-ui); }
+.hp-toggle { display: flex; align-items: center; gap: 6px; }
+.hp-pill { width: 32px; height: 16px; background: rgba(255,255,255,0.2); border-radius: 8px; cursor: pointer; position: relative; }
+.hp-dot { width: 12px; height: 12px; background: #fff; border-radius: 50%; position: absolute; top: 2px; left: 2px; transition: left var(--transition); }
+.hp-pill.dark .hp-dot { left: 18px; }
+.hp-icon { font-size: 11px; color: rgba(255,255,255,0.4); }
+.hp-center { flex: 1; text-align: center; font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.85); }
+
+/* ── TSI Intel badge ─────────────────────────────────────────────── */
+.tsi-intel-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.45); letter-spacing: 0.04em; }
+.tsi-intel-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--tsi-teal); }
+
+/* ── ECharts colour sequence ─────────────────────────────────────── */
+.series-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.series-swatch { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--color-text-secondary); }
+.series-dot { width: 12px; height: 12px; border-radius: 2px; flex-shrink: 0; }
+
+/* ── Squarespace notes ───────────────────────────────────────────── */
+.sq-row { display: grid; grid-template-columns: 180px 1fr; gap: 16px; padding: 10px 0; border-bottom: 0.5px solid var(--color-border); font-size: 13px; }
+.sq-row:last-child { border-bottom: none; }
+.sq-key { font-weight: 500; color: var(--color-text-primary); }
+.sq-val { color: var(--color-text-secondary); }
+.sq-val code { font-family: var(--font-mono); font-size: 12px; background: rgba(0,0,0,0.05); padding: 1px 5px; border-radius: 3px; color: var(--color-text-primary); }
+
+/* ── Dark mode toggle for preview ────────────────────────────────── */
+.preview-wrapper { border: 0.5px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; }
+.preview-bar { background: var(--color-surface); border-bottom: 0.5px solid var(--color-border); padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; }
+.preview-bar-label { font-size: 11px; color: var(--color-text-muted); }
+.preview-content { padding: 20px; background: var(--color-bg); }
+
+/* ── Scrollbar ───────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(64,64,64,0.2); border-radius: 2px; }
+</style>
+</head>
+<body data-theme="light">
+
+<!-- ── Navigation ──────────────────────────────────────────────── -->
+<nav class="doc-nav">
+  <div class="doc-nav-logo">
+    <svg viewBox="80 40 2280 1000" height="24" style="display:block;">
+      <g transform="matrix(1.3333333,0,0,-1.3333333,0,160.64)"><g transform="scale(0.1)">
+        <path d="m 1116.8,456.969 c -8.34,7.59 -12.27,18.14 -11.78,31.679 0.25,6.973 6.39,35.274 18.44,84.911 l 67.05,273.8 h 108.29 l 31.78,131.051 H 1222.9 l 55.52,226.42 -206.81,-121.82 -25.29,-104.6 H 960.191 L 928.41,847.359 h 85.52 l -64.2,-262.718 c -17.8,-72.61 -27.039,-118.961 -27.761,-139.059 -1.528,-42.652 11.422,-75.98 38.851,-99.98 27.442,-23.981 72.34,-35.993 134.69,-35.993 31.99,0 63.28,3.082 93.85,9.231 l 32.4,131.058 c -31.28,-2.878 -50.81,-4.316 -58.61,-4.316 -22.56,0 -38.01,3.789 -46.35,11.387" fill="#fff"/>
+        <path d="m 1860.3,947.648 c -41.96,30.774 -104.99,46.153 -189.07,46.153 -105.83,0 -186.55,-26.063 -242.16,-78.153 -39.89,-37.328 -60.77,-81.816 -62.62,-133.507 -1.86,-51.68 16.53,-93.52 55.16,-125.52 24.7,-20.512 89.73,-48.402 195.11,-83.672 39.32,-13.129 63.32,-24.199 72.03,-33.219 8.27,-9.449 12.2,-20.101 11.77,-32 -0.64,-17.64 -9.58,-32.609 -26.84,-44.921 -24.85,-18.039 -57.38,-27.071 -97.58,-27.071 -38.97,0 -69.46,7.481 -91.47,22.461 -12.42,8.442 -23.5,20.352 -33.32,35.512 h -188.35 c 17.37,-55.973 49.06,-100.102 95.45,-132.109 50.22,-34.672 122.51,-51.993 216.85,-51.993 94.76,0 169,22.77 222.74,68.301 53.71,45.531 81.7,99.262 83.92,161.199 1.72,47.993 -17.32,89 -57.1,123.063 -28.26,24.187 -85.01,48.797 -170.24,73.816 -55.2,16.41 -87.81,27.903 -97.82,34.461 -16.03,10.66 -23.74,24.199 -23.16,40.61 0.58,16 9.18,30.152 25.83,42.453 16.64,12.308 43.43,18.457 80.35,18.457 36.92,0 68.21,-8 93.88,-23.989 8.1,-5.109 14.95,-11.539 21.01,-18.851 h 181.52 c -10.49,49.453 -35.67,89.043 -75.89,118.519" fill="#fff"/>
+        <path d="m 1905.74,325 h 176.58 l 160.07,653.422 H 2065.81 L 1905.74,325" fill="#fff"/>
+        <path d="m 2256,1056.21 c -3.73,-15.72 -21.13,-28.46 -38.85,-28.46 h -114.06 c -17.73,0 -29.07,12.74 -25.34,28.46 l 24.05,101.2 c 3.73,15.71 21.12,28.45 38.84,28.45 h 114.07 c 17.72,0 29.06,-12.74 25.33,-28.45 L 2256,1056.21" fill="#fff"/>
+        <path fill="#809848" d="M 541.24513 1108.6037 C 666.95043 1067.2026 775.52455 977.40931 842.87111 864.00412 L 866.29397 967.99338 C 883.78595 1045.6333 841.92592 1108.6037 772.79299 1108.6037 L 541.24513 1108.6037 z M 492.97853 1092.2561 L 486.12306 1062.2268 C 458.12312 1068.6268 431.10322 1071.6164 405.32228 1071.6164 C 325.36544 1071.5364 257.60865 1042.9749 209.13575 994.0969 C 189.21132 973.92284 173.22825 949.60754 160.64942 922.49534 L 147.20215 862.77365 L 310.15137 869.29221 C 312.9328 872.55712 315.19182 876.28755 318.20802 879.32639 C 351.38794 912.95533 398.05615 931.87509 449.16505 931.79709 C 465.61401 931.79709 482.58939 929.897 499.81935 925.96702 L 499.81935 925.95237 C 559.47228 911.84293 612.35834 876.9212 651.53322 830.78147 L 687.21681 955.84983 C 629.06401 1007.3554 560.01148 1045.7854 486.15236 1062.2268 L 492.97853 1092.2561 z M 736.74318 904.91721 L 695.53713 760.49826 C 710.51611 727.1753 719.81474 691.48293 720.1465 654.76584 C 720.2355 600.93694 700.98737 553.24081 667.69045 519.72189 C 639.71481 491.35918 601.8967 474.26743 560.15626 469.4045 L 661.0547 345.50802 C 705.03259 369.46223 741.73586 415.06789 753.67678 468.08614 L 821.41115 768.73068 C 800.92391 817.482 772.11013 863.83389 736.74318 904.91721 z M 492.96388 895.90842 L 486.10841 865.87912 C 473.19043 868.83212 460.86403 870.18576 449.16505 870.18576 C 415.86837 870.09309 388.53552 858.99582 367.77833 840.71311 L 497.72462 736.07932 L 614.89748 777.03635 C 582.92071 820.54434 536.76638 854.90799 486.12306 865.87912 L 492.96388 895.90842 z M 275.75684 806.25998 L 133.1836 800.54709 L 131.29395 792.12424 C 131.19742 791.09242 131.017 790.107 131.01563 789.01877 C 129.88263 588.58917 297.8161 381.74645 499.8047 336.77755 C 527.25134 330.52799 553.76018 327.58879 579.09669 327.47579 L 581.55763 327.47579 C 586.25442 327.60727 590.59289 328.51678 595.25392 328.73556 L 474.60939 476.9045 C 356.94481 510.52727 266.87408 623.3055 265.78126 744.2385 C 265.73996 766.25796 269.69382 786.84609 275.75684 806.25998 z M 334.43848 788.46213 C 330.23091 775.13529 327.43486 760.64311 327.39259 744.2385 C 326.41318 664.98156 385.86958 580.83295 462.17286 546.07443 L 462.17286 685.61545 L 334.43848 788.46213 z M 645.55666 722.48556 L 523.2422 679.75607 L 523.74025 530.3713 C 528.01311 530.02594 532.64586 528.86251 536.74806 528.86251 C 573.02898 528.94451 602.65631 541.67301 623.90627 563.05197 C 645.05521 584.52093 658.42388 615.17592 658.50588 654.76584 C 658.78313 677.34404 654.06318 700.33483 645.55666 722.48556 z M 96.591799 638.11056 L 58.300783 468.08614 C 40.8008 390.43422 82.658382 327.47579 151.78711 327.47579 L 359.1211 327.47579 C 236.89431 394.29451 140.63125 507.94114 96.591799 638.11056 z"/>
+      </g></g>
+    </svg>
+    <div class="doc-nav-logo-text">Web Style Guide</div>
+  </div>
+
+  <div class="nav-section">Foundation</div>
+  <a href="#colors">Colors</a>
+  <a href="#typography">Typography</a>
+  <a href="#spacing">Spacing</a>
+  <a href="#logo">Logo usage</a>
+
+  <div class="nav-section">Components</div>
+  <a href="#buttons">Buttons</a>
+  <a href="#inputs">Inputs & controls</a>
+  <a href="#cards">Cards & KPI tiles</a>
+  <a href="#badges">Badges</a>
+  <a href="#tooltips">Tooltips</a>
+  <a href="#empty">Empty states</a>
+
+  <div class="nav-section">Layout</div>
+  <a href="#layout">Page layout</a>
+  <a href="#header">Header</a>
+  <a href="#tsi-intel">TSI Intel brand</a>
+
+  <div class="nav-section">Charts</div>
+  <a href="#echarts">ECharts theme</a>
+  <a href="#colors-charts">Chart colors</a>
+
+  <div class="nav-section">Reference</div>
+  <a href="#css-vars">CSS variables</a>
+  <a href="#squarespace">Squarespace guide</a>
+  <a href="#dark-mode">Dark mode</a>
+</nav>
+
+<!-- ── Main ──────────────────────────────────────────────────────── -->
+<main class="doc-main">
+
+  <div style="margin-bottom:48px;">
+    <div style="font-family:var(--font-display);font-size:36px;color:var(--color-heading);margin-bottom:6px;line-height:1.2;">TSI web style guide</div>
+    <div style="font-size:14px;color:var(--color-text-secondary);margin-bottom:4px;">Reference for TSI Intel dashboards and tsi-inc.net website. Read this before building.</div>
+    <div style="font-size:12px;color:var(--color-text-muted);">Two uses: copy CSS variables into dashboards · read type/color specs when setting up Squarespace manually.</div>
+  </div>
+
+  <!-- ══ COLORS ══════════════════════════════════════════════════ -->
+  <section class="section" id="colors">
+    <div class="section-title">Colors</div>
+    <div class="section-desc">All colors are hardcoded RGB — not theme-dependent. Never use hex shorthand in CSS; always use the variable. On dark mode, heading and accent colors lift automatically via <span class="code">[data-theme="dark"]</span> overrides.</div>
+
+    <div class="subsection">
+      <div class="subsection-title">Brand anchors — never modify</div>
+      <div class="swatch-grid">
+        <div class="swatch"><div class="swatch-block" style="background:rgb(0,146,159);"></div><div class="swatch-info"><div class="swatch-name">Teal</div><div class="swatch-hex">--tsi-teal · #00929F</div><div class="swatch-role">Logo, icons, borders, accents. Never body text — fails WCAG AA on white.</div></div></div>
+        <div class="swatch"><div class="swatch-block" style="background:rgb(128,152,72);"></div><div class="swatch-info"><div class="swatch-name">Sage green</div><div class="swatch-hex">--tsi-sage · #809848</div><div class="swatch-role">Logo leaf mark. Organic/success contexts. Positive data series.</div></div></div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">UI workhorses</div>
+      <div class="swatch-grid">
+        <div class="swatch"><div class="swatch-block" style="background:rgb(25,68,108);"></div><div class="swatch-info"><div class="swatch-name">Deep slate blue</div><div class="swatch-hex">--tsi-deep-blue · #19446C</div><div class="swatch-role">Headings, nav background, primary data series, KPI numbers.</div></div></div>
+        <div class="swatch"><div class="swatch-block" style="background:rgb(64,64,64);"></div><div class="swatch-info"><div class="swatch-name">Charcoal</div><div class="swatch-hex">--tsi-charcoal · #404040</div><div class="swatch-role">Body text, borders, labels, UI chrome. Never hardcode — use --color-text-primary.</div></div></div>
+        <div class="swatch"><div class="swatch-block" style="background:rgb(250,248,244);border:0.5px solid #ddd;"></div><div class="swatch-info"><div class="swatch-name">Warm off-white</div><div class="swatch-hex">--tsi-warm-white · #FAF8F4</div><div class="swatch-role">Light mode page background. Use --color-bg in code.</div></div></div>
+        <div class="swatch"><div class="swatch-block" style="background:rgb(18,26,36);"></div><div class="swatch-info"><div class="swatch-name">Deep slate</div><div class="swatch-hex">--tsi-deep-slate · #121A24</div><div class="swatch-role">Dark mode background. Use --color-bg in code.</div></div></div>
+        <div class="swatch"><div class="swatch-block" style="background:rgb(0,186,200);"></div><div class="swatch-info"><div class="swatch-name">Teal dark-mode</div><div class="swatch-hex">--tsi-teal-dark · #00BAC8</div><div class="swatch-role">Headings and accents in dark mode only. Teal lifted for contrast.</div></div></div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Accent</div>
+      <div class="swatch-grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,220px));">
+        <div class="swatch"><div class="swatch-block" style="background:rgb(234,222,134);"></div><div class="swatch-info"><div class="swatch-name">Dried wood</div><div class="swatch-hex">--tsi-dried-wood · #EADE86</div><div class="swatch-role">Hero stat accent on dark slides. Paired with deep blue only. Never for small text.</div></div></div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Semantic — softened, in-theme</div>
+      <div class="swatch-grid">
+        <div class="swatch"><div class="swatch-block" style="background:rgb(0,162,176);"></div><div class="swatch-info"><div class="swatch-name">Info</div><div class="swatch-hex">--color-info</div><div class="swatch-role">Teal-derived. Info callouts, neutral badges.</div></div></div>
+        <div class="swatch"><div class="swatch-block" style="background:rgb(110,140,52);"></div><div class="swatch-info"><div class="swatch-name">Success</div><div class="swatch-hex">--color-success</div><div class="swatch-role">Sage-derived. Positive CI scores, good outcomes.</div></div></div>
+        <div class="swatch"><div class="swatch-block" style="background:rgb(196,162,48);"></div><div class="swatch-info"><div class="swatch-name">Warning</div><div class="swatch-hex">--color-warning</div><div class="swatch-role">Dried wood darkened. Caution states.</div></div></div>
+        <div class="swatch"><div class="swatch-block" style="background:rgb(192,82,52);"></div><div class="swatch-info"><div class="swatch-name">Error</div><div class="swatch-hex">--color-error</div><div class="swatch-role">Warm coral-red. Errors, flags.</div></div></div>
+        <div class="swatch"><div class="swatch-block" style="background:rgb(139,26,10);"></div><div class="swatch-info"><div class="swatch-name">Critical red</div><div class="swatch-hex">--tsi-crit-red</div><div class="swatch-role">Risk matrix critical cells only. Deeper than error coral.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ TYPOGRAPHY ═══════════════════════════════════════════════ -->
+  <section class="section" id="typography">
+    <div class="section-title">Typography</div>
+    <div class="section-desc">Inter for all UI and data text. DM Serif Display for light-mode display headings only. Aptos Mono (or Courier New fallback) for hero numbers and precision callouts. Both Inter and DM Serif are available natively in Squarespace's font picker — no custom code needed.</div>
+
+    <div class="subsection">
+      <div class="subsection-title">Font stacks</div>
+      <pre>--font-ui:      'Inter', Aptos, system-ui, sans-serif;
+--font-display: 'DM Serif Display', 'Aptos Display', Georgia, serif;
+--font-mono:    'Aptos Mono', 'Cascadia Mono', 'Courier New', monospace;</pre>
+      <div class="note">Fallback chain: Inter → Aptos → system-ui means Office users who already have Aptos never see a broken dashboard even if Google Fonts fails to load.</div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Type scale — live specimens</div>
+      <table class="type-table">
+        <tr>
+          <td class="type-meta">Display<br>DM Serif Display · 42px · 400<br>--text-display · --font-display</td>
+          <td class="type-sample" style="font-family:var(--font-display);font-size:42px;color:var(--color-heading);line-height:1.15;">Wood basket assessment</td>
+        </tr>
+        <tr>
+          <td class="type-meta">H1<br>Inter · 28px · 500<br>--text-h1 · --font-ui</td>
+          <td class="type-sample" style="font-size:28px;font-weight:500;color:var(--color-heading);">Carbon intensity analysis</td>
+        </tr>
+        <tr>
+          <td class="type-meta">H2<br>Inter · 20px · 500<br>--text-h2 · --font-ui</td>
+          <td class="type-sample" style="font-size:20px;font-weight:500;color:var(--color-heading);">Feedstock by type</td>
+        </tr>
+        <tr>
+          <td class="type-meta">H3<br>Inter · 15px · 500 · uppercase<br>--text-h3 · --font-ui</td>
+          <td class="type-sample" style="font-size:15px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.06em;">Annual supply breakdown</td>
+        </tr>
+        <tr>
+          <td class="type-meta">Body<br>Inter · 15px · 400 · lh 1.6<br>--text-body · --font-ui</td>
+          <td class="type-sample" style="font-size:15px;color:var(--color-text-primary);line-height:1.6;">Timber slash from recent harvest operations represents the largest single feedstock source within the 50-mile catchment area. Analysis draws on USFS timber harvest records.</td>
+        </tr>
+        <tr>
+          <td class="type-meta">Small<br>Inter · 13px · 400<br>--text-small · --font-ui</td>
+          <td class="type-sample" style="font-size:13px;color:var(--color-text-secondary);">CI scores calculated under RED III Annex V, Part C. Transport reflects truck haul only; rail not available in this corridor.</td>
+        </tr>
+        <tr>
+          <td class="type-meta">Label<br>Inter · 11px · 500 · caps<br>--text-label · --font-ui</td>
+          <td class="type-sample" style="font-size:11px;font-weight:500;color:var(--color-text-muted);text-transform:uppercase;letter-spacing:0.06em;">Annual volume BDT/yr</td>
+        </tr>
+        <tr>
+          <td class="type-meta">Hero stat<br>Aptos Mono · 48px · 500<br>--text-hero · --font-mono</td>
+          <td class="type-sample" style="font-family:var(--font-mono);font-size:48px;font-weight:500;color:var(--color-heading);line-height:1.1;">−38.4</td>
+        </tr>
+        <tr>
+          <td class="type-meta">Data number<br>Aptos Mono · 26px · 500<br>--font-mono</td>
+          <td class="type-sample" style="font-family:var(--font-mono);font-size:26px;font-weight:500;color:var(--color-heading);">297,000 BDT</td>
+        </tr>
+        <tr>
+          <td class="type-meta">Stat label<br>Inter · 11px · 400 · muted</td>
+          <td class="type-sample" style="font-size:11px;color:var(--color-text-muted);">Weighted average CI score · RED III methodology</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Line heights</div>
+      <div style="font-size:13px;color:var(--color-text-secondary);line-height:1.8;">
+        Headings: <span class="code">1.2</span> — tight, confident<br>
+        Body: <span class="code">1.6</span> — comfortable for technical content<br>
+        Data / tables: <span class="code">1.4</span> — enough air without wasting vertical space<br>
+        Tight / mono: <span class="code">1.1</span> — hero stats and callouts
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Font weights — two only</div>
+      <div style="font-size:13px;color:var(--color-text-secondary);">
+        <span class="code">400</span> regular — body, labels, secondary text<br>
+        <span class="code">500</span> medium — headings, emphasis, KPI values, button text<br>
+        Never use 600, 700, or 800 — they read as heavy against the warm off-white background.
+      </div>
+    </div>
+
+    <div class="sq-note">
+      <strong>Squarespace:</strong> In the Design panel → Fonts, set Heading font to <strong>DM Serif Display</strong> and Body font to <strong>Inter</strong>. Both are in the Google Fonts library natively. Set heading weight to Regular (400), body weight to Regular (400). Use the Custom CSS panel only for size overrides beyond Squarespace's controls.
+    </div>
+  </section>
+
+  <!-- ══ SPACING ══════════════════════════════════════════════════ -->
+  <section class="section" id="spacing">
+    <div class="section-title">Spacing</div>
+    <div class="section-desc">4px base grid. Use these variables — never arbitrary values. Consistent spacing is what makes a layout feel considered rather than assembled.</div>
+    <div style="margin-bottom:16px;">
+      <div class="space-row"><div class="space-label">--sp-1 · 4px</div><div class="space-bar" style="width:4px;"></div><div class="space-desc">Icon to label, tight internal gaps within a component</div></div>
+      <div class="space-row"><div class="space-label">--sp-2 · 8px</div><div class="space-bar" style="width:8px;"></div><div class="space-desc">Between related elements — label above an input</div></div>
+      <div class="space-row"><div class="space-label">--sp-3 · 16px</div><div class="space-bar" style="width:16px;"></div><div class="space-desc">Between components, default card internal padding</div></div>
+      <div class="space-row"><div class="space-label">--sp-4 · 24px</div><div class="space-bar" style="width:24px;"></div><div class="space-desc">Between groups, large card padding</div></div>
+      <div class="space-row"><div class="space-label">--sp-5 · 40px</div><div class="space-bar" style="width:40px;"></div><div class="space-desc">Major section breaks</div></div>
+      <div class="space-row"><div class="space-label">--sp-6 · 64px</div><div class="space-bar" style="width:64px;"></div><div class="space-desc">Page-level breathing room, hero sections</div></div>
+    </div>
+    <div class="note">For dashboard component internal gaps use <span class="code">px</span> values directly (8px, 12px, 16px). For vertical rhythm between sections use <span class="code">rem</span> or the <span class="code">--sp-</span> variables.</div>
+  </section>
+
+  <!-- ══ LOGO ═════════════════════════════════════════════════════ -->
+  <section class="section" id="logo">
+    <div class="section-title">Logo usage</div>
+    <div class="section-desc">Leaf mark + "tsi" wordmark only. Always omit the "Responsible Innovation" tagline in digital UI — it's too small to be legible and clutters compact contexts. The SVG has three groups: leaf (sage), wordmark (teal/white depending on bg), tagline (always hidden).</div>
+
+    <div class="subsection">
+      <div class="subsection-title">Color variants</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
+        <div style="background:var(--color-surface);border:0.5px solid var(--color-border);border-radius:var(--radius-lg);padding:20px;">
+          <svg viewBox="0 -10 2350 1200" height="36" style="display:block;margin-bottom:8px;">
+            <g transform="matrix(1.3333333,0,0,-1.3333333,0,160.64)"><g transform="scale(0.1)">
+              <path d="m 1116.8,456.969 c -8.34,7.59 -12.27,18.14 -11.78,31.679 0.25,6.973 6.39,35.274 18.44,84.911 l 67.05,273.8 h 108.29 l 31.78,131.051 H 1222.9 l 55.52,226.42 -206.81,-121.82 -25.29,-104.6 H 960.191 L 928.41,847.359 h 85.52 l -64.2,-262.718 c -17.8,-72.61 -27.039,-118.961 -27.761,-139.059 -1.528,-42.652 11.422,-75.98 38.851,-99.98 27.442,-23.981 72.34,-35.993 134.69,-35.993 31.99,0 63.28,3.082 93.85,9.231 l 32.4,131.058 c -31.28,-2.878 -50.81,-4.316 -58.61,-4.316 -22.56,0 -38.01,3.789 -46.35,11.387" fill="#00929F"/>
+              <path d="m 1860.3,947.648 c -41.96,30.774 -104.99,46.153 -189.07,46.153 -105.83,0 -186.55,-26.063 -242.16,-78.153 -39.89,-37.328 -60.77,-81.816 -62.62,-133.507 -1.86,-51.68 16.53,-93.52 55.16,-125.52 24.7,-20.512 89.73,-48.402 195.11,-83.672 39.32,-13.129 63.32,-24.199 72.03,-33.219 8.27,-9.449 12.2,-20.101 11.77,-32 -0.64,-17.64 -9.58,-32.609 -26.84,-44.921 -24.85,-18.039 -57.38,-27.071 -97.58,-27.071 -38.97,0 -69.46,7.481 -91.47,22.461 -12.42,8.442 -23.5,20.352 -33.32,35.512 h -188.35 c 17.37,-55.973 49.06,-100.102 95.45,-132.109 50.22,-34.672 122.51,-51.993 216.85,-51.993 94.76,0 169,22.77 222.74,68.301 53.71,45.531 81.7,99.262 83.92,161.199 1.72,47.993 -17.32,89 -57.1,123.063 -28.26,24.187 -85.01,48.797 -170.24,73.816 -55.2,16.41 -87.81,27.903 -97.82,34.461 -16.03,10.66 -23.74,24.199 -23.16,40.61 0.58,16 9.18,30.152 25.83,42.453 16.64,12.308 43.43,18.457 80.35,18.457 36.92,0 68.21,-8 93.88,-23.989 8.1,-5.109 14.95,-11.539 21.01,-18.851 h 181.52 c -10.49,49.453 -35.67,89.043 -75.89,118.519" fill="#00929F"/>
+              <path d="m 1905.74,325 h 176.58 l 160.07,653.422 H 2065.81 L 1905.74,325" fill="#00929F"/>
+              <path d="m 2256,1056.21 c -3.73,-15.72 -21.13,-28.46 -38.85,-28.46 h -114.06 c -17.73,0 -29.07,12.74 -25.34,28.46 l 24.05,101.2 c 3.73,15.71 21.12,28.45 38.84,28.45 h 114.07 c 17.72,0 29.06,-12.74 25.33,-28.45 L 2256,1056.21" fill="#00929F"/>
+              <path fill="#809848" d="M 541.24513 1108.6037 C 666.95043 1067.2026 775.52455 977.40931 842.87111 864.00412 L 866.29397 967.99338 C 883.78595 1045.6333 841.92592 1108.6037 772.79299 1108.6037 L 541.24513 1108.6037 z M 492.97853 1092.2561 L 486.12306 1062.2268 C 458.12312 1068.6268 431.10322 1071.6164 405.32228 1071.6164 C 325.36544 1071.5364 257.60865 1042.9749 209.13575 994.0969 C 189.21132 973.92284 173.22825 949.60754 160.64942 922.49534 L 147.20215 862.77365 L 310.15137 869.29221 C 312.9328 872.55712 315.19182 876.28755 318.20802 879.32639 C 351.38794 912.95533 398.05615 931.87509 449.16505 931.79709 C 465.61401 931.79709 482.58939 929.897 499.81935 925.96702 L 499.81935 925.95237 C 559.47228 911.84293 612.35834 876.9212 651.53322 830.78147 L 687.21681 955.84983 C 629.06401 1007.3554 560.01148 1045.7854 486.15236 1062.2268 L 492.97853 1092.2561 z M 736.74318 904.91721 L 695.53713 760.49826 C 710.51611 727.1753 719.81474 691.48293 720.1465 654.76584 C 720.2355 600.93694 700.98737 553.24081 667.69045 519.72189 C 639.71481 491.35918 601.8967 474.26743 560.15626 469.4045 L 661.0547 345.50802 C 705.03259 369.46223 741.73586 415.06789 753.67678 468.08614 L 821.41115 768.73068 C 800.92391 817.482 772.11013 863.83389 736.74318 904.91721 z M 492.96388 895.90842 L 486.10841 865.87912 C 473.19043 868.83212 460.86403 870.18576 449.16505 870.18576 C 415.86837 870.09309 388.53552 858.99582 367.77833 840.71311 L 497.72462 736.07932 L 614.89748 777.03635 C 582.92071 820.54434 536.76638 854.90799 486.12306 865.87912 L 492.96388 895.90842 z M 275.75684 806.25998 L 133.1836 800.54709 L 131.29395 792.12424 C 131.19742 791.09242 131.017 790.107 131.01563 789.01877 C 129.88263 588.58917 297.8161 381.74645 499.8047 336.77755 C 527.25134 330.52799 553.76018 327.58879 579.09669 327.47579 L 581.55763 327.47579 C 586.25442 327.60727 590.59289 328.51678 595.25392 328.73556 L 474.60939 476.9045 C 356.94481 510.52727 266.87408 623.3055 265.78126 744.2385 C 265.73996 766.25796 269.69382 786.84609 275.75684 806.25998 z M 334.43848 788.46213 C 330.23091 775.13529 327.43486 760.64311 327.39259 744.2385 C 326.41318 664.98156 385.86958 580.83295 462.17286 546.07443 L 462.17286 685.61545 L 334.43848 788.46213 z M 645.55666 722.48556 L 523.2422 679.75607 L 523.74025 530.3713 C 528.01311 530.02594 532.64586 528.86251 536.74806 528.86251 C 573.02898 528.94451 602.65631 541.67301 623.90627 563.05197 C 645.05521 584.52093 658.42388 615.17592 658.50588 654.76584 C 658.78313 677.34404 654.06318 700.33483 645.55666 722.48556 z M 96.591799 638.11056 L 58.300783 468.08614 C 40.8008 390.43422 82.658382 327.47579 151.78711 327.47579 L 359.1211 327.47579 C 236.89431 394.29451 140.63125 507.94114 96.591799 638.11056 z"/>
+            </g></g>
+          </svg>
+          <div style="font-size:10px;color:var(--color-text-muted);">Default — light background</div>
+        </div>
+        <div style="background:rgb(25,68,108);border-radius:var(--radius-lg);padding:20px;">
+          <svg viewBox="0 -10 2350 1200" height="36" style="display:block;margin-bottom:8px;">
+            <g transform="matrix(1.3333333,0,0,-1.3333333,0,160.64)"><g transform="scale(0.1)">
+              <path d="m 1116.8,456.969 c -8.34,7.59 -12.27,18.14 -11.78,31.679 0.25,6.973 6.39,35.274 18.44,84.911 l 67.05,273.8 h 108.29 l 31.78,131.051 H 1222.9 l 55.52,226.42 -206.81,-121.82 -25.29,-104.6 H 960.191 L 928.41,847.359 h 85.52 l -64.2,-262.718 c -17.8,-72.61 -27.039,-118.961 -27.761,-139.059 -1.528,-42.652 11.422,-75.98 38.851,-99.98 27.442,-23.981 72.34,-35.993 134.69,-35.993 31.99,0 63.28,3.082 93.85,9.231 l 32.4,131.058 c -31.28,-2.878 -50.81,-4.316 -58.61,-4.316 -22.56,0 -38.01,3.789 -46.35,11.387" fill="#ffffff"/>
+              <path d="m 1860.3,947.648 c -41.96,30.774 -104.99,46.153 -189.07,46.153 -105.83,0 -186.55,-26.063 -242.16,-78.153 -39.89,-37.328 -60.77,-81.816 -62.62,-133.507 -1.86,-51.68 16.53,-93.52 55.16,-125.52 24.7,-20.512 89.73,-48.402 195.11,-83.672 39.32,-13.129 63.32,-24.199 72.03,-33.219 8.27,-9.449 12.2,-20.101 11.77,-32 -0.64,-17.64 -9.58,-32.609 -26.84,-44.921 -24.85,-18.039 -57.38,-27.071 -97.58,-27.071 -38.97,0 -69.46,7.481 -91.47,22.461 -12.42,8.442 -23.5,20.352 -33.32,35.512 h -188.35 c 17.37,-55.973 49.06,-100.102 95.45,-132.109 50.22,-34.672 122.51,-51.993 216.85,-51.993 94.76,0 169,22.77 222.74,68.301 53.71,45.531 81.7,99.262 83.92,161.199 1.72,47.993 -17.32,89 -57.1,123.063 -28.26,24.187 -85.01,48.797 -170.24,73.816 -55.2,16.41 -87.81,27.903 -97.82,34.461 -16.03,10.66 -23.74,24.199 -23.16,40.61 0.58,16 9.18,30.152 25.83,42.453 16.64,12.308 43.43,18.457 80.35,18.457 36.92,0 68.21,-8 93.88,-23.989 8.1,-5.109 14.95,-11.539 21.01,-18.851 h 181.52 c -10.49,49.453 -35.67,89.043 -75.89,118.519" fill="#ffffff"/>
+              <path d="m 1905.74,325 h 176.58 l 160.07,653.422 H 2065.81 L 1905.74,325" fill="#ffffff"/>
+              <path d="m 2256,1056.21 c -3.73,-15.72 -21.13,-28.46 -38.85,-28.46 h -114.06 c -17.73,0 -29.07,12.74 -25.34,28.46 l 24.05,101.2 c 3.73,15.71 21.12,28.45 38.84,28.45 h 114.07 c 17.72,0 29.06,-12.74 25.33,-28.45 L 2256,1056.21" fill="#ffffff"/>
+              <path fill="#809848" d="M 541.24513 1108.6037 C 666.95043 1067.2026 775.52455 977.40931 842.87111 864.00412 L 866.29397 967.99338 C 883.78595 1045.6333 841.92592 1108.6037 772.79299 1108.6037 L 541.24513 1108.6037 z M 492.97853 1092.2561 L 486.12306 1062.2268 C 458.12312 1068.6268 431.10322 1071.6164 405.32228 1071.6164 C 325.36544 1071.5364 257.60865 1042.9749 209.13575 994.0969 C 189.21132 973.92284 173.22825 949.60754 160.64942 922.49534 L 147.20215 862.77365 L 310.15137 869.29221 C 312.9328 872.55712 315.19182 876.28755 318.20802 879.32639 C 351.38794 912.95533 398.05615 931.87509 449.16505 931.79709 C 465.61401 931.79709 482.58939 929.897 499.81935 925.96702 L 499.81935 925.95237 C 559.47228 911.84293 612.35834 876.9212 651.53322 830.78147 L 687.21681 955.84983 C 629.06401 1007.3554 560.01148 1045.7854 486.15236 1062.2268 L 492.97853 1092.2561 z M 736.74318 904.91721 L 695.53713 760.49826 C 710.51611 727.1753 719.81474 691.48293 720.1465 654.76584 C 720.2355 600.93694 700.98737 553.24081 667.69045 519.72189 C 639.71481 491.35918 601.8967 474.26743 560.15626 469.4045 L 661.0547 345.50802 C 705.03259 369.46223 741.73586 415.06789 753.67678 468.08614 L 821.41115 768.73068 C 800.92391 817.482 772.11013 863.83389 736.74318 904.91721 z M 492.96388 895.90842 L 486.10841 865.87912 C 473.19043 868.83212 460.86403 870.18576 449.16505 870.18576 C 415.86837 870.09309 388.53552 858.99582 367.77833 840.71311 L 497.72462 736.07932 L 614.89748 777.03635 C 582.92071 820.54434 536.76638 854.90799 486.12306 865.87912 L 492.96388 895.90842 z M 275.75684 806.25998 L 133.1836 800.54709 L 131.29395 792.12424 C 131.19742 791.09242 131.017 790.107 131.01563 789.01877 C 129.88263 588.58917 297.8161 381.74645 499.8047 336.77755 C 527.25134 330.52799 553.76018 327.58879 579.09669 327.47579 L 581.55763 327.47579 C 586.25442 327.60727 590.59289 328.51678 595.25392 328.73556 L 474.60939 476.9045 C 356.94481 510.52727 266.87408 623.3055 265.78126 744.2385 C 265.73996 766.25796 269.69382 786.84609 275.75684 806.25998 z M 334.43848 788.46213 C 330.23091 775.13529 327.43486 760.64311 327.39259 744.2385 C 326.41318 664.98156 385.86958 580.83295 462.17286 546.07443 L 462.17286 685.61545 L 334.43848 788.46213 z M 645.55666 722.48556 L 523.2422 679.75607 L 523.74025 530.3713 C 528.01311 530.02594 532.64586 528.86251 536.74806 528.86251 C 573.02898 528.94451 602.65631 541.67301 623.90627 563.05197 C 645.05521 584.52093 658.42388 615.17592 658.50588 654.76584 C 658.78313 677.34404 654.06318 700.33483 645.55666 722.48556 z M 96.591799 638.11056 L 58.300783 468.08614 C 40.8008 390.43422 82.658382 327.47579 151.78711 327.47579 L 359.1211 327.47579 C 236.89431 394.29451 140.63125 507.94114 96.591799 638.11056 z"/>
+            </g></g>
+          </svg>
+          <div style="font-size:10px;color:rgba(255,255,255,0.4);">White wordmark on deep blue</div>
+        </div>
+        <div style="background:rgb(18,26,36);border-radius:var(--radius-lg);padding:20px;">
+          <svg viewBox="0 -10 2350 1200" height="36" style="display:block;margin-bottom:8px;">
+            <g transform="matrix(1.3333333,0,0,-1.3333333,0,160.64)"><g transform="scale(0.1)">
+              <path d="m 1116.8,456.969 c -8.34,7.59 -12.27,18.14 -11.78,31.679 0.25,6.973 6.39,35.274 18.44,84.911 l 67.05,273.8 h 108.29 l 31.78,131.051 H 1222.9 l 55.52,226.42 -206.81,-121.82 -25.29,-104.6 H 960.191 L 928.41,847.359 h 85.52 l -64.2,-262.718 c -17.8,-72.61 -27.039,-118.961 -27.761,-139.059 -1.528,-42.652 11.422,-75.98 38.851,-99.98 27.442,-23.981 72.34,-35.993 134.69,-35.993 31.99,0 63.28,3.082 93.85,9.231 l 32.4,131.058 c -31.28,-2.878 -50.81,-4.316 -58.61,-4.316 -22.56,0 -38.01,3.789 -46.35,11.387" fill="rgb(0,186,200)"/>
+              <path d="m 1860.3,947.648 c -41.96,30.774 -104.99,46.153 -189.07,46.153 -105.83,0 -186.55,-26.063 -242.16,-78.153 -39.89,-37.328 -60.77,-81.816 -62.62,-133.507 -1.86,-51.68 16.53,-93.52 55.16,-125.52 24.7,-20.512 89.73,-48.402 195.11,-83.672 39.32,-13.129 63.32,-24.199 72.03,-33.219 8.27,-9.449 12.2,-20.101 11.77,-32 -0.64,-17.64 -9.58,-32.609 -26.84,-44.921 -24.85,-18.039 -57.38,-27.071 -97.58,-27.071 -38.97,0 -69.46,7.481 -91.47,22.461 -12.42,8.442 -23.5,20.352 -33.32,35.512 h -188.35 c 17.37,-55.973 49.06,-100.102 95.45,-132.109 50.22,-34.672 122.51,-51.993 216.85,-51.993 94.76,0 169,22.77 222.74,68.301 53.71,45.531 81.7,99.262 83.92,161.199 1.72,47.993 -17.32,89 -57.1,123.063 -28.26,24.187 -85.01,48.797 -170.24,73.816 -55.2,16.41 -87.81,27.903 -97.82,34.461 -16.03,10.66 -23.74,24.199 -23.16,40.61 0.58,16 9.18,30.152 25.83,42.453 16.64,12.308 43.43,18.457 80.35,18.457 36.92,0 68.21,-8 93.88,-23.989 8.1,-5.109 14.95,-11.539 21.01,-18.851 h 181.52 c -10.49,49.453 -35.67,89.043 -75.89,118.519" fill="rgb(0,186,200)"/>
+              <path d="m 1905.74,325 h 176.58 l 160.07,653.422 H 2065.81 L 1905.74,325" fill="rgb(0,186,200)"/>
+              <path d="m 2256,1056.21 c -3.73,-15.72 -21.13,-28.46 -38.85,-28.46 h -114.06 c -17.73,0 -29.07,12.74 -25.34,28.46 l 24.05,101.2 c 3.73,15.71 21.12,28.45 38.84,28.45 h 114.07 c 17.72,0 29.06,-12.74 25.33,-28.45 L 2256,1056.21" fill="rgb(0,186,200)"/>
+              <path fill="#809848" d="M 541.24513 1108.6037 C 666.95043 1067.2026 775.52455 977.40931 842.87111 864.00412 L 866.29397 967.99338 C 883.78595 1045.6333 841.92592 1108.6037 772.79299 1108.6037 L 541.24513 1108.6037 z M 492.97853 1092.2561 L 486.12306 1062.2268 C 458.12312 1068.6268 431.10322 1071.6164 405.32228 1071.6164 C 325.36544 1071.5364 257.60865 1042.9749 209.13575 994.0969 C 189.21132 973.92284 173.22825 949.60754 160.64942 922.49534 L 147.20215 862.77365 L 310.15137 869.29221 C 312.9328 872.55712 315.19182 876.28755 318.20802 879.32639 C 351.38794 912.95533 398.05615 931.87509 449.16505 931.79709 C 465.61401 931.79709 482.58939 929.897 499.81935 925.96702 L 499.81935 925.95237 C 559.47228 911.84293 612.35834 876.9212 651.53322 830.78147 L 687.21681 955.84983 C 629.06401 1007.3554 560.01148 1045.7854 486.15236 1062.2268 L 492.97853 1092.2561 z M 736.74318 904.91721 L 695.53713 760.49826 C 710.51611 727.1753 719.81474 691.48293 720.1465 654.76584 C 720.2355 600.93694 700.98737 553.24081 667.69045 519.72189 C 639.71481 491.35918 601.8967 474.26743 560.15626 469.4045 L 661.0547 345.50802 C 705.03259 369.46223 741.73586 415.06789 753.67678 468.08614 L 821.41115 768.73068 C 800.92391 817.482 772.11013 863.83389 736.74318 904.91721 z M 492.96388 895.90842 L 486.10841 865.87912 C 473.19043 868.83212 460.86403 870.18576 449.16505 870.18576 C 415.86837 870.09309 388.53552 858.99582 367.77833 840.71311 L 497.72462 736.07932 L 614.89748 777.03635 C 582.92071 820.54434 536.76638 854.90799 486.12306 865.87912 L 492.96388 895.90842 z M 275.75684 806.25998 L 133.1836 800.54709 L 131.29395 792.12424 C 131.19742 791.09242 131.017 790.107 131.01563 789.01877 C 129.88263 588.58917 297.8161 381.74645 499.8047 336.77755 C 527.25134 330.52799 553.76018 327.58879 579.09669 327.47579 L 581.55763 327.47579 C 586.25442 327.60727 590.59289 328.51678 595.25392 328.73556 L 474.60939 476.9045 C 356.94481 510.52727 266.87408 623.3055 265.78126 744.2385 C 265.73996 766.25796 269.69382 786.84609 275.75684 806.25998 z M 334.43848 788.46213 C 330.23091 775.13529 327.43486 760.64311 327.39259 744.2385 C 326.41318 664.98156 385.86958 580.83295 462.17286 546.07443 L 462.17286 685.61545 L 334.43848 788.46213 z M 645.55666 722.48556 L 523.2422 679.75607 L 523.74025 530.3713 C 528.01311 530.02594 532.64586 528.86251 536.74806 528.86251 C 573.02898 528.94451 602.65631 541.67301 623.90627 563.05197 C 645.05521 584.52093 658.42388 615.17592 658.50588 654.76584 C 658.78313 677.34404 654.06318 700.33483 645.55666 722.48556 z M 96.591799 638.11056 L 58.300783 468.08614 C 40.8008 390.43422 82.658382 327.47579 151.78711 327.47579 L 359.1211 327.47579 C 236.89431 394.29451 140.63125 507.94114 96.591799 638.11056 z"/>
+            </g></g>
+          </svg>
+          <div style="font-size:10px;color:rgba(255,255,255,0.35);">Lifted teal on dark slate</div>
+        </div>
+      </div>
+      <div class="note" style="margin-top:12px;">SVG structure: group <span class="code">g10</span> + <span class="code">path72</span> = wordmark (swap fill freely) · group <span class="code">g2643</span> = leaf mark (sage or white only, never teal) · group <span class="code">g2344</span> = tagline — always <span class="code">display:none</span> in digital UI.</div>
+    </div>
+  </section>
+
+  <!-- ══ BUTTONS ══════════════════════════════════════════════════ -->
+  <section class="section" id="buttons">
+    <div class="section-title">Buttons</div>
+    <div class="section-desc">6px border radius. 150ms ease transitions. Active state: scale(0.98). Four variants — use the right one for the action's weight.</div>
+    <div class="demo-row">
+      <button class="btn btn-primary">Run calculation</button>
+      <button class="btn btn-secondary">Reset</button>
+      <button class="btn btn-ghost">See methodology</button>
+      <button class="btn btn-destructive">Delete scenario</button>
+    </div>
+    <div class="label-row">Primary (main actions) · Secondary (supporting) · Ghost (low emphasis) · Destructive (auth-gated, hidden until AUTH_ENABLED=1)</div>
+    <pre style="margin-top:14px;">.btn-primary   { background: var(--tsi-deep-blue); color: #fff; }
+.btn-secondary { background: var(--color-surface); color: var(--tsi-deep-blue); border-color: var(--tsi-deep-blue); }
+.btn-ghost     { background: transparent; color: var(--tsi-teal); }
+.btn-destructive { background: var(--tsi-coral); color: #fff; }</pre>
+  </section>
+
+  <!-- ══ INPUTS ════════════════════════════════════════════════════ -->
+  <section class="section" id="inputs">
+    <div class="section-title">Inputs & controls</div>
+    <div class="section-desc">36px height, 1px border <span class="code">rgb(200,198,194)</span>, 6px radius, teal focus ring 3px. Sliders always paired with a number input. Dropdowns custom-styled — never browser default.</div>
+
+    <div class="subsection">
+      <div class="subsection-title">Text input / select</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;max-width:600px;">
+        <div class="input-group"><label class="input-label">Location</label><input class="input" type="text" placeholder="Eugene, OR" /></div>
+        <div class="input-group"><label class="input-label">Pathway</label><select class="select"><option>White pellets</option><option>Light torrefied</option><option>Heavy torrefied</option></select></div>
+        <div class="input-group"><label class="input-label">Capacity (MW)</label><input class="input" type="number" value="25" /></div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Slider + number input — always paired</div>
+      <div style="max-width:420px;">
+        <div class="input-label" style="margin-bottom:8px;">Catchment radius</div>
+        <div class="slider-row">
+          <input class="slider" type="range" min="10" max="100" value="50" step="1" id="rSlider" />
+          <input class="input" type="number" id="rVal" value="50" style="width:60px;text-align:right;font-family:var(--font-mono);" />
+          <span style="font-size:13px;color:var(--color-text-secondary);">mi</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--color-text-muted);margin-top:3px;padding:0 2px;"><span>10</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+        <div class="label-row">Snap points at common values. API call fires on mouseup/touchend only — not on every drag tick.</div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Method toggle</div>
+      <div class="toggle-group">
+        <button class="toggle-opt active" onclick="this.closest('.toggle-group').querySelectorAll('.toggle-opt').forEach(b=>b.classList.remove('active'));this.classList.add('active')">RED II/III</button>
+        <button class="toggle-opt" onclick="this.closest('.toggle-group').querySelectorAll('.toggle-opt').forEach(b=>b.classList.remove('active'));this.classList.add('active')">Japanese MoE</button>
+      </div>
+      <div class="label-row">Pill toggle. Teal active state. Use for binary or small-set choices — not for more than 4 options.</div>
+    </div>
+  </section>
+
+  <!-- ══ CARDS & KPI ═══════════════════════════════════════════════ -->
+  <section class="section" id="cards">
+    <div class="section-title">Cards & KPI tiles</div>
+    <div class="section-desc">No shadows anywhere — borders only. Border 0.5px, radius 8px. KPI tiles have a 3px left border whose color encodes status meaning.</div>
+
+    <div class="subsection">
+      <div class="subsection-title">KPI tiles — left border encodes status</div>
+      <div class="kpi-grid">
+        <div class="kpi kpi-neutral"><div class="kpi-label">Annual biomass</div><div class="kpi-value">297k</div><div class="kpi-sub">BDT / year</div></div>
+        <div class="kpi kpi-positive"><div class="kpi-label">CI score</div><div class="kpi-value">−38.4</div><div class="kpi-sub">gCO₂e/MJ · RED III</div></div>
+        <div class="kpi kpi-caution"><div class="kpi-label">Transport</div><div class="kpi-value">3.8</div><div class="kpi-sub">review needed</div></div>
+        <div class="kpi kpi-flag"><div class="kpi-label">Grid data</div><div class="kpi-value">stale</div><div class="kpi-sub">update required</div></div>
+      </div>
+      <div class="label-row">Teal = neutral · Sage green = positive · Amber = caution · Coral = flag/error</div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Content card</div>
+      <div class="card" style="max-width:380px;">
+        <div style="font-size:11px;font-weight:500;color:var(--color-text-muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px;">Site summary</div>
+        <div style="font-size:16px;font-weight:500;color:var(--color-heading);margin-bottom:4px;">Willamette Valley, OR</div>
+        <div style="font-size:13px;color:var(--color-text-secondary);">50 mi radius · 297,000 BDT/yr available · 74% renewable grid</div>
+      </div>
+    </div>
+    <pre style="margin-top:14px;">.card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);   /* 8px */
+  border: 0.5px solid var(--color-border);
+  padding: var(--sp-3);              /* 16px */
+}</pre>
+  </section>
+
+  <!-- ══ BADGES ════════════════════════════════════════════════════ -->
+  <section class="section" id="badges">
+    <div class="section-title">Badges</div>
+    <div class="section-desc">11px, 4px radius, 12% opacity background from semantic color family. Use for status labels, methodology tags, compliance indicators.</div>
+    <div class="demo-row">
+      <span class="badge badge-info">RED III compliant</span>
+      <span class="badge badge-success">CI target met</span>
+      <span class="badge badge-warning">Transport review</span>
+      <span class="badge badge-error">Grid data stale</span>
+    </div>
+  </section>
+
+  <!-- ══ TOOLTIPS ══════════════════════════════════════════════════ -->
+  <section class="section" id="tooltips">
+    <div class="section-title">Tooltips</div>
+    <div class="section-desc">Fixed deep blue background in both light and dark mode — one of the few hardcoded colors. Always show: value + label + % of total where relevant. 100ms fade-in.</div>
+    <div class="tooltip-demo">
+      <div style="font-size:13px;font-weight:500;">142,000 BDT/yr</div>
+      <div class="tooltip-sub">Timber slash · 47.8% of total supply</div>
+    </div>
+    <pre style="margin-top:12px;">.tooltip {
+  background: var(--tsi-deep-blue);  /* fixed — does not change in dark mode */
+  color: #fff;
+  border-radius: var(--radius-sm);   /* 4px */
+  padding: 6px 10px;
+  font-size: 13px;
+}</pre>
+  </section>
+
+  <!-- ══ EMPTY STATES ══════════════════════════════════════════════ -->
+  <section class="section" id="empty">
+    <div class="section-title">Empty states</div>
+    <div class="section-desc">Centered in the panel. Lucide SVG icon at 32px in teal. One line of instruction text in muted color. No illustrations — clean and purposeful.</div>
+    <div class="card" style="max-width:360px;">
+      <div class="empty-state">
+        <svg class="empty-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        <div class="empty-text">Select a location to begin</div>
+      </div>
+    </div>
+    <div class="label-row">Lucide icon 32px · teal stroke · 13px muted text · centered in container · no illustration</div>
+  </section>
+
+  <!-- ══ LAYOUT ════════════════════════════════════════════════════ -->
+  <section class="section" id="layout">
+    <div class="section-title">Page layout</div>
+    <div class="section-desc">Sticky header (48px) → fixed sidebar (280px) → flex main area. Single screen per dashboard — no tabs, no pagination. Sidebar collapses to bottom drawer on mobile below 768px.</div>
+
+    <div class="subsection">
+      <div class="subsection-title">Layout preview</div>
+      <div class="layout-preview">
+        <div class="lp-header">
+          <div class="lp-logo-placeholder"></div>
+          <div class="lp-title">Wood basket assessment</div>
+          <div class="lp-controls">
+            <span class="lp-link">About</span>
+            <div class="lp-toggle-pill"></div>
+          </div>
+        </div>
+        <div class="lp-body">
+          <div class="lp-sidebar">
+            <div class="lp-sidebar-id">Wood basket</div>
+            <div style="font-size:8px;color:var(--color-text-muted);margin-bottom:5px;">Location</div>
+            <div class="lp-ctrl lp-ctrl-w"></div>
+            <div style="font-size:8px;color:var(--color-text-muted);margin:7px 0 5px;">Radius</div>
+            <div class="lp-ctrl lp-ctrl-w"></div>
+            <div class="lp-ctrl lp-ctrl-m"></div>
+            <div style="font-size:8px;color:var(--color-text-muted);margin:7px 0 5px;">Feedstock</div>
+            <div class="lp-ctrl lp-ctrl-m"></div>
+            <div class="lp-ctrl lp-ctrl-m"></div>
+            <div class="lp-ctrl lp-ctrl-s"></div>
+            <div class="lp-run-btn"></div>
+            <div class="lp-tsi-intel"><div class="lp-tsi-dot"></div>TSI Intel</div>
+          </div>
+          <div class="lp-main">
+            <div class="lp-kpi-row">
+              <div class="lp-kpi"></div>
+              <div class="lp-kpi"></div>
+              <div class="lp-kpi"></div>
+            </div>
+            <div class="lp-chart">Map / primary visualization</div>
+            <div class="lp-chart" style="flex:0.5;">Secondary data</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="font-size:13px;color:var(--color-text-secondary);line-height:1.8;margin-top:14px;">
+      <strong>Sidebar zones:</strong> Dashboard identity top (fixed) → Controls middle (scrollable) → Run button bottom (sticky)<br>
+      <strong>Mobile &lt;768px:</strong> Sidebar becomes bottom drawer, 60% height, pull handle. Floating Configure button (teal, bottom-right). Results always visible first — output before controls.<br>
+      <strong>Sidebar width:</strong> 280px default. May expand to 300px for CI calculator (more controls).<br>
+      <strong>TSI Intel:</strong> Bottom of sidebar only. Never in the header.
+    </div>
+  </section>
+
+  <!-- ══ HEADER ════════════════════════════════════════════════════ -->
+  <section class="section" id="header">
+    <div class="section-title">Header</div>
+    <div class="section-desc">48px tall. Deep blue background in both light and dark mode — does not flip with theme. Logo left, dashboard title center, controls right.</div>
+
+    <div class="header-preview">
+      <svg viewBox="0 -10 2350 1200" height="22" style="flex-shrink:0;">
+        <g transform="matrix(1.3333333,0,0,-1.3333333,0,160.64)"><g transform="scale(0.1)">
+          <path d="m 1116.8,456.969 c -8.34,7.59 -12.27,18.14 -11.78,31.679 0.25,6.973 6.39,35.274 18.44,84.911 l 67.05,273.8 h 108.29 l 31.78,131.051 H 1222.9 l 55.52,226.42 -206.81,-121.82 -25.29,-104.6 H 960.191 L 928.41,847.359 h 85.52 l -64.2,-262.718 c -17.8,-72.61 -27.039,-118.961 -27.761,-139.059 -1.528,-42.652 11.422,-75.98 38.851,-99.98 27.442,-23.981 72.34,-35.993 134.69,-35.993 31.99,0 63.28,3.082 93.85,9.231 l 32.4,131.058 c -31.28,-2.878 -50.81,-4.316 -58.61,-4.316 -22.56,0 -38.01,3.789 -46.35,11.387" fill="#fff"/>
+          <path d="m 1860.3,947.648 c -41.96,30.774 -104.99,46.153 -189.07,46.153 -105.83,0 -186.55,-26.063 -242.16,-78.153 -39.89,-37.328 -60.77,-81.816 -62.62,-133.507 -1.86,-51.68 16.53,-93.52 55.16,-125.52 24.7,-20.512 89.73,-48.402 195.11,-83.672 39.32,-13.129 63.32,-24.199 72.03,-33.219 8.27,-9.449 12.2,-20.101 11.77,-32 -0.64,-17.64 -9.58,-32.609 -26.84,-44.921 -24.85,-18.039 -57.38,-27.071 -97.58,-27.071 -38.97,0 -69.46,7.481 -91.47,22.461 -12.42,8.442 -23.5,20.352 -33.32,35.512 h -188.35 c 17.37,-55.973 49.06,-100.102 95.45,-132.109 50.22,-34.672 122.51,-51.993 216.85,-51.993 94.76,0 169,22.77 222.74,68.301 53.71,45.531 81.7,99.262 83.92,161.199 1.72,47.993 -17.32,89 -57.1,123.063 -28.26,24.187 -85.01,48.797 -170.24,73.816 -55.2,16.41 -87.81,27.903 -97.82,34.461 -16.03,10.66 -23.74,24.199 -23.16,40.61 0.58,16 9.18,30.152 25.83,42.453 16.64,12.308 43.43,18.457 80.35,18.457 36.92,0 68.21,-8 93.88,-23.989 8.1,-5.109 14.95,-11.539 21.01,-18.851 h 181.52 c -10.49,49.453 -35.67,89.043 -75.89,118.519" fill="#fff"/>
+          <path d="m 1905.74,325 h 176.58 l 160.07,653.422 H 2065.81 L 1905.74,325" fill="#fff"/>
+          <path d="m 2256,1056.21 c -3.73,-15.72 -21.13,-28.46 -38.85,-28.46 h -114.06 c -17.73,0 -29.07,12.74 -25.34,28.46 l 24.05,101.2 c 3.73,15.71 21.12,28.45 38.84,28.45 h 114.07 c 17.72,0 29.06,-12.74 25.33,-28.45 L 2256,1056.21" fill="#fff"/>
+          <path fill="#809848" d="M 541.24513 1108.6037 C 666.95043 1067.2026 775.52455 977.40931 842.87111 864.00412 L 866.29397 967.99338 C 883.78595 1045.6333 841.92592 1108.6037 772.79299 1108.6037 L 541.24513 1108.6037 z M 492.97853 1092.2561 L 486.12306 1062.2268 C 458.12312 1068.6268 431.10322 1071.6164 405.32228 1071.6164 C 325.36544 1071.5364 257.60865 1042.9749 209.13575 994.0969 C 189.21132 973.92284 173.22825 949.60754 160.64942 922.49534 L 147.20215 862.77365 L 310.15137 869.29221 C 312.9328 872.55712 315.19182 876.28755 318.20802 879.32639 C 351.38794 912.95533 398.05615 931.87509 449.16505 931.79709 C 465.61401 931.79709 482.58939 929.897 499.81935 925.96702 L 499.81935 925.95237 C 559.47228 911.84293 612.35834 876.9212 651.53322 830.78147 L 687.21681 955.84983 C 629.06401 1007.3554 560.01148 1045.7854 486.15236 1062.2268 L 492.97853 1092.2561 z M 736.74318 904.91721 L 695.53713 760.49826 C 710.51611 727.1753 719.81474 691.48293 720.1465 654.76584 C 720.2355 600.93694 700.98737 553.24081 667.69045 519.72189 C 639.71481 491.35918 601.8967 474.26743 560.15626 469.4045 L 661.0547 345.50802 C 705.03259 369.46223 741.73586 415.06789 753.67678 468.08614 L 821.41115 768.73068 C 800.92391 817.482 772.11013 863.83389 736.74318 904.91721 z M 492.96388 895.90842 L 486.10841 865.87912 C 473.19043 868.83212 460.86403 870.18576 449.16505 870.18576 C 415.86837 870.09309 388.53552 858.99582 367.77833 840.71311 L 497.72462 736.07932 L 614.89748 777.03635 C 582.92071 820.54434 536.76638 854.90799 486.12306 865.87912 L 492.96388 895.90842 z M 275.75684 806.25998 L 133.1836 800.54709 L 131.29395 792.12424 C 131.19742 791.09242 131.017 790.107 131.01563 789.01877 C 129.88263 588.58917 297.8161 381.74645 499.8047 336.77755 C 527.25134 330.52799 553.76018 327.58879 579.09669 327.47579 L 581.55763 327.47579 C 586.25442 327.60727 590.59289 328.51678 595.25392 328.73556 L 474.60939 476.9045 C 356.94481 510.52727 266.87408 623.3055 265.78126 744.2385 C 265.73996 766.25796 269.69382 786.84609 275.75684 806.25998 z M 334.43848 788.46213 C 330.23091 775.13529 327.43486 760.64311 327.39259 744.2385 C 326.41318 664.98156 385.86958 580.83295 462.17286 546.07443 L 462.17286 685.61545 L 334.43848 788.46213 z M 645.55666 722.48556 L 523.2422 679.75607 L 523.74025 530.3713 C 528.01311 530.02594 532.64586 528.86251 536.74806 528.86251 C 573.02898 528.94451 602.65631 541.67301 623.90627 563.05197 C 645.05521 584.52093 658.42388 615.17592 658.50588 654.76584 C 658.78313 677.34404 654.06318 700.33483 645.55666 722.48556 z M 96.591799 638.11056 L 58.300783 468.08614 C 40.8008 390.43422 82.658382 327.47579 151.78711 327.47579 L 359.1211 327.47579 C 236.89431 394.29451 140.63125 507.94114 96.591799 638.11056 z"/>
+        </g></g>
+      </svg>
+      <div class="hp-center">Wood basket assessment</div>
+      <div class="hp-right">
+        <span class="hp-link">About this tool</span>
+        <div class="hp-toggle">
+          <span class="hp-icon">☀</span>
+          <div class="hp-pill" id="themeToggle" onclick="toggleTheme()"><div class="hp-dot"></div></div>
+          <span class="hp-icon">☾</span>
+        </div>
+      </div>
+    </div>
+    <div class="label-row">Logo: leaf mark + "tsi" wordmark, white, 22px height · Title: 13px Inter 500 white 85% · Right: ghost link + theme toggle · Header stays deep blue in both modes.</div>
+  </section>
+
+  <!-- ══ TSI INTEL ══════════════════════════════════════════════════ -->
+  <section class="section" id="tsi-intel">
+    <div class="section-title">TSI Intel brand</div>
+    <div class="section-desc">"TSI Intel" is the product line name for all dashboards and analytical tools. It appears in the sidebar footer only — never in the header, never as a standalone brand mark without the TSI logo nearby.</div>
+    <div style="background:var(--tsi-deep-blue);padding:14px 16px;border-radius:var(--radius-lg);display:inline-block;">
+      <div class="tsi-intel-badge"><div class="tsi-intel-dot"></div>TSI Intel</div>
+    </div>
+    <pre style="margin-top:12px;">.tsi-intel-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 600;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 0.04em;
+}
+.tsi-intel-dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--tsi-teal);
+}</pre>
+  </section>
+
+  <!-- ══ ECHARTS THEME ══════════════════════════════════════════════ -->
+  <section class="section" id="echarts">
+    <div class="section-title">ECharts theme</div>
+    <div class="section-desc">Copy this object into every dashboard. Register with <span class="code">echarts.registerTheme('tsi', TSI_CHART_THEME)</span> then init with <span class="code">echarts.init(el, 'tsi')</span>. Swap for dark variant when <span class="code">data-theme="dark"</span>.</div>
+    <pre>const TSI_CHART_THEME = {
+  color: [
+    'rgb(25,68,108)',    // series 1 — deep blue
+    'rgb(0,146,159)',    // series 2 — teal
+    'rgb(128,152,72)',   // series 3 — sage
+    'rgb(196,162,48)',   // series 4 — amber
+    'rgb(192,82,52)',    // series 5 — coral
+  ],
+  backgroundColor: 'transparent',
+  textStyle: { fontFamily: "'Inter', Aptos, sans-serif" },
+  grid: { left:16, right:16, top:8, bottom:8, containLabel:true },
+  xAxis: {
+    axisLine:  { show: false },
+    axisTick:  { show: false },
+    axisLabel: { fontSize:12, color:'rgb(100,100,100)', margin:8 },
+    splitLine: { show: false },
+  },
+  yAxis: {
+    axisLine:  { show: false },
+    axisTick:  { show: false },
+    axisLabel: { fontSize:12, color:'rgb(100,100,100)', margin:8 },
+    splitLine: { show:true, lineStyle:{ color:'rgba(64,64,64,0.08)', width:1 } },
+  },
+  tooltip: {
+    backgroundColor: 'rgb(25,68,108)',
+    borderColor:     'rgb(25,68,108)',
+    textStyle: { color:'#fff', fontSize:13 },
+    padding: [6,10],
+    extraCssText: 'border-radius:4px;',
+  },
+  legend: {
+    bottom:0, icon:'circle', itemWidth:8, itemHeight:8,
+    textStyle: { fontSize:12, color:'rgb(100,100,100)' },
+  },
+  animation: true,         // set false on recalculate, true on first load
+  animationDuration: 600,
+  animationEasing: 'cubicOut',
+};
+
+// Dark mode — apply when document.body.dataset.theme === 'dark'
+const TSI_CHART_THEME_DARK = {
+  ...TSI_CHART_THEME,
+  yAxis: { ...TSI_CHART_THEME.yAxis,
+    splitLine: { show:true, lineStyle:{ color:'rgba(255,255,255,0.06)', width:1 } },
+    axisLabel: { ...TSI_CHART_THEME.yAxis.axisLabel, color:'rgba(255,255,255,0.45)' },
+  },
+  xAxis: { ...TSI_CHART_THEME.xAxis,
+    axisLabel: { ...TSI_CHART_THEME.xAxis.axisLabel, color:'rgba(255,255,255,0.45)' },
+  },
+  legend: { ...TSI_CHART_THEME.legend,
+    textStyle: { fontSize:12, color:'rgba(255,255,255,0.5)' },
+  },
+};</pre>
+  </section>
+
+  <!-- ══ CHART COLORS ═══════════════════════════════════════════════ -->
+  <section class="section" id="colors-charts">
+    <div class="section-title">Chart color sequence</div>
+    <div class="section-desc">Assign colors by meaning, not by position. Deep blue as series 1 is the anchor — it reads as the primary/reference series. Color encodes category, not rank.</div>
+
+    <div class="subsection">
+      <div class="subsection-title">Multi-series data sequence</div>
+      <div class="series-row">
+        <div class="series-swatch"><div class="series-dot" style="background:rgb(25,68,108);"></div>Series 1 · deep blue</div>
+        <div class="series-swatch"><div class="series-dot" style="background:rgb(0,146,159);"></div>Series 2 · teal</div>
+        <div class="series-swatch"><div class="series-dot" style="background:rgb(128,152,72);"></div>Series 3 · sage</div>
+        <div class="series-swatch"><div class="series-dot" style="background:rgb(196,162,48);"></div>Series 4 · amber</div>
+        <div class="series-swatch"><div class="series-dot" style="background:rgb(192,82,52);"></div>Series 5 · coral</div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Sankey — CI calculator node colors</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--color-text-secondary);"><div style="width:12px;height:12px;background:rgba(192,82,52,0.65);border-radius:2px;"></div><strong style="color:var(--color-text-primary);">Emission sources</strong> — feedstock, processing, transport · coral-tinted nodes and flows</div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--color-text-secondary);"><div style="width:12px;height:12px;background:rgba(110,140,52,0.65);border-radius:2px;"></div><strong style="color:var(--color-text-primary);">Credits / avoided</strong> — grid displacement, decay baseline · sage/teal-tinted</div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--color-text-secondary);"><div style="width:12px;height:12px;background:rgb(25,68,108);border-radius:2px;"></div><strong style="color:var(--color-text-primary);">Net CI result</strong> — terminal node · deep blue always · labeled with final gCO₂e/MJ</div>
+      </div>
+      <div style="margin-top:10px;font-size:13px;color:var(--color-text-secondary);">Flow opacity: 0.4 default · 0.7 on hover · RED III/Japanese MoE toggle animates transition at 400ms.</div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Chart rules</div>
+      <div style="font-size:13px;color:var(--color-text-secondary);line-height:1.8;">
+        Grid lines: horizontal only · <span class="code">rgba(64,64,64,0.08)</span> light / <span class="code">rgba(255,255,255,0.06)</span> dark<br>
+        Axis lines: hidden — implied by grid<br>
+        Axis labels: 12px Inter · text-secondary · 8px margin from axis<br>
+        Legend: bottom · 12px · circle icon 8px<br>
+        Chart title: outside canvas in HTML · 13px Inter 500 · text-secondary · margin-bottom 8px<br>
+        Animation: first load 600ms cubicOut · recalculate: instant (animation: false on setOption)
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CSS VARIABLES ══════════════════════════════════════════════ -->
+  <section class="section" id="css-vars">
+    <div class="section-title">CSS variables — copy into every dashboard</div>
+    <div class="section-desc">Paste the entire <span class="code">:root</span> block into the <span class="code">&lt;style&gt;</span> of every dashboard HTML file. This is the single source of truth. Do not hardcode any color or size value — use the variable.</div>
+    <pre>:root {
+  /* Brand */
+  --tsi-deep-blue:   rgb(25,68,108);
+  --tsi-charcoal:    rgb(64,64,64);
+  --tsi-teal:        rgb(0,146,159);
+  --tsi-sage:        rgb(128,152,72);
+  --tsi-warm-white:  rgb(250,248,244);
+  --tsi-dried-wood:  rgb(234,222,134);
+  --tsi-deep-slate:  rgb(18,26,36);
+  --tsi-gray:        rgb(100,100,100);
+  --tsi-amber:       rgb(196,162,48);
+  --tsi-coral:       rgb(192,82,52);
+  --tsi-succ-green:  rgb(110,140,52);
+  --tsi-crit-red:    rgb(139,26,10);
+  --tsi-teal-dark:   rgb(0,186,200);
+
+  /* Semantic — light mode */
+  --color-bg:              rgb(250,248,244);
+  --color-surface:         rgb(255,255,255);
+  --color-border:          rgba(64,64,64,0.12);
+  --color-border-mid:      rgba(64,64,64,0.25);
+  --color-text-primary:    rgb(64,64,64);
+  --color-text-secondary:  rgb(100,100,100);
+  --color-text-muted:      rgb(150,150,150);
+  --color-heading:         rgb(25,68,108);
+  --color-accent:          rgb(0,146,159);
+  --color-accent-warm:     rgb(234,222,134);
+  --color-info:            rgb(0,162,176);
+  --color-success:         rgb(110,140,52);
+  --color-warning:         rgb(196,162,48);
+  --color-error:           rgb(192,82,52);
+
+  /* Fonts */
+  --font-ui:      'Inter', Aptos, system-ui, sans-serif;
+  --font-display: 'DM Serif Display', 'Aptos Display', Georgia, serif;
+  --font-mono:    'Aptos Mono', 'Cascadia Mono', 'Courier New', monospace;
+
+  /* Type scale */
+  --text-display:  42px;  --text-h1:    28px;  --text-h2:   20px;
+  --text-h3:       15px;  --text-body:  15px;  --text-small: 13px;
+  --text-label:    11px;  --text-hero:  48px;
+
+  /* Spacing — 4px grid */
+  --sp-1:4px; --sp-2:8px; --sp-3:16px; --sp-4:24px; --sp-5:40px; --sp-6:64px;
+
+  /* Layout */
+  --header-h:  48px;  --sidebar-w: 280px;
+  --radius-sm: 4px;   --radius-md: 6px;   --radius-lg: 8px;
+  --transition: 150ms ease;
+
+  /* Auth flag — flip to enable save/export/multi-scenario */
+  --auth-enabled: 0;
+}
+
+[data-theme="dark"] {
+  --color-bg:             rgb(18,26,36);
+  --color-surface:        rgb(26,38,52);
+  --color-border:         rgba(255,255,255,0.08);
+  --color-border-mid:     rgba(255,255,255,0.16);
+  --color-text-primary:   rgba(255,255,255,0.87);
+  --color-text-secondary: rgba(255,255,255,0.55);
+  --color-text-muted:     rgba(255,255,255,0.35);
+  --color-heading:        rgb(0,186,200);
+  --color-accent:         rgb(0,186,200);
+  --color-accent-warm:    rgb(234,222,134);
+}</pre>
+  </section>
+
+  <!-- ══ SQUARESPACE GUIDE ═══════════════════════════════════════════ -->
+  <section class="section" id="squarespace">
+    <div class="section-title">Squarespace guide</div>
+    <div class="section-desc">Settings to apply manually in the Squarespace Design panel for the new tsi-inc.net. All fonts are available natively — no custom code needed for font loading. Use Custom CSS only for values Squarespace doesn't expose through the UI.</div>
+
+    <div class="subsection">
+      <div class="subsection-title">Design → Fonts</div>
+      <div>
+        <div class="sq-row"><div class="sq-key">Heading font</div><div class="sq-val"><strong>DM Serif Display</strong> · weight Regular (400) · style Normal</div></div>
+        <div class="sq-row"><div class="sq-key">Body font</div><div class="sq-val"><strong>Inter</strong> · weight Regular (400) · style Normal</div></div>
+        <div class="sq-row"><div class="sq-key">Base font size</div><div class="sq-val">15px (some templates call this "paragraph size")</div></div>
+        <div class="sq-row"><div class="sq-key">Heading sizes</div><div class="sq-val">H1: 42px · H2: 28px · H3: 20px · H4: 15px</div></div>
+        <div class="sq-row"><div class="sq-key">Letter spacing</div><div class="sq-val">Headings: 0 · Body: 0 · Never use wide tracking on body text</div></div>
+        <div class="sq-row"><div class="sq-key">Line height</div><div class="sq-val">Headings: 1.2 · Body: 1.6</div></div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Design → Colors</div>
+      <div>
+        <div class="sq-row"><div class="sq-key">Site background</div><div class="sq-val"><code>rgb(250,248,244)</code> — warm off-white, not pure white</div></div>
+        <div class="sq-row"><div class="sq-key">Heading color</div><div class="sq-val"><code>rgb(25,68,108)</code> — deep slate blue</div></div>
+        <div class="sq-row"><div class="sq-key">Body text color</div><div class="sq-val"><code>rgb(64,64,64)</code> — charcoal</div></div>
+        <div class="sq-row"><div class="sq-key">Link color</div><div class="sq-val"><code>rgb(0,146,159)</code> — teal</div></div>
+        <div class="sq-row"><div class="sq-key">Button / accent color</div><div class="sq-val"><code>rgb(25,68,108)</code> — deep blue (primary CTA)</div></div>
+        <div class="sq-row"><div class="sq-key">Button text</div><div class="sq-val"><code>#ffffff</code></div></div>
+        <div class="sq-row"><div class="sq-key">Navigation bg</div><div class="sq-val"><code>rgb(25,68,108)</code> — deep blue always, not transparent</div></div>
+        <div class="sq-row"><div class="sq-key">Navigation text</div><div class="sq-val"><code>rgba(255,255,255,0.85)</code></div></div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Design → Custom CSS — paste as-is</div>
+      <pre>/* TSI brand overrides for Squarespace Fluid Engine */
+
+/* Button radius */
+.sqs-block-button-element { border-radius: 6px !important; }
+
+/* Tighter heading letter spacing */
+h1, h2, h3, h4 { letter-spacing: -0.01em; }
+
+/* Body line height */
+p, li { line-height: 1.6; }
+
+/* Teal link hover */
+a:hover { color: rgb(0,110,120); }
+
+/* Section padding — tighter than Squarespace default */
+.page-section { padding-top: 64px !important; padding-bottom: 64px !important; }
+
+/* Max content width */
+.sqs-layout { max-width: 1140px; margin: 0 auto; }</pre>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Content rules for the website</div>
+      <div style="font-size:13px;color:var(--color-text-secondary);line-height:1.8;">
+        No decorative dividers or ornaments — whitespace separates sections.<br>
+        Photos: industrial/natural subject matter, warm color grade, never stock-photo-obvious.<br>
+        Icon set: Lucide (same as dashboards) — consistent across web and tools.<br>
+        Hero sections: deep blue or warm off-white backgrounds — never image-behind-text without a dark overlay.<br>
+        Call-to-action buttons: one per section maximum. Primary (deep blue) for main action, ghost (teal) for secondary.
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ DARK MODE ═══════════════════════════════════════════════════ -->
+  <section class="section" id="dark-mode">
+    <div class="section-title">Dark mode</div>
+    <div class="section-desc">Apply <span class="code">data-theme="dark"</span> to <span class="code">&lt;body&gt;</span>. All semantic variables switch automatically. Three things that don't change: the header (always deep blue), tooltips (always deep blue bg), and the dried wood accent (same in both modes — it pops equally against both backgrounds).</div>
+
+    <div class="subsection">
+      <div class="subsection-title">Implementation</div>
+      <pre>// Toggle
+const toggle = () => {
+  const dark = document.body.dataset.theme === 'dark';
+  document.body.dataset.theme = dark ? 'light' : 'dark';
+  // Swap ECharts theme
+  chart.dispose();
+  chart = echarts.init(el, dark ? 'tsi' : 'tsi-dark');
+  chart.setOption(currentOption);
+};
+
+// Persist preference
+localStorage.setItem('tsi-theme', document.body.dataset.theme);
+// Restore on load
+const saved = localStorage.getItem('tsi-theme');
+if (saved) document.body.dataset.theme = saved;</pre>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">What changes in dark mode</div>
+      <div style="font-size:13px;color:var(--color-text-secondary);line-height:1.8;">
+        <strong style="color:var(--color-text-primary);">--color-bg</strong> → deep slate rgb(18,26,36)<br>
+        <strong style="color:var(--color-text-primary);">--color-surface</strong> → elevated slate rgb(26,38,52)<br>
+        <strong style="color:var(--color-text-primary);">--color-heading</strong> → lifted teal rgb(0,186,200) — deep blue headings disappear on dark bg<br>
+        <strong style="color:var(--color-text-primary);">--color-accent</strong> → lifted teal rgb(0,186,200)<br>
+        <strong style="color:var(--color-text-primary);">All text colors</strong> → white at varying opacity levels<br>
+        <strong style="color:var(--color-text-primary);">Borders</strong> → white at low opacity<br>
+        <strong style="color:var(--color-text-primary);">ECharts grid lines</strong> → white at 6% opacity
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">What does NOT change in dark mode</div>
+      <div style="font-size:13px;color:var(--color-text-secondary);line-height:1.8;">
+        Header background — always <span class="code">var(--tsi-deep-blue)</span> hardcoded<br>
+        Tooltip background — always <span class="code">var(--tsi-deep-blue)</span> hardcoded<br>
+        Dried wood accent <span class="code">--tsi-dried-wood</span> — same warm yellow, works on both<br>
+        Teal brand color <span class="code">--tsi-teal</span> — unchanged (use <span class="code">--color-accent</span> for text, which lifts)
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div style="border-top:0.5px solid var(--color-border);margin-top:64px;padding-top:20px;padding-bottom:40px;display:flex;align-items:center;justify-content:space-between;">
+    <div class="tsi-intel-badge" style="color:var(--color-text-muted);"><div class="tsi-intel-dot"></div>TSI Intel</div>
+    <div style="font-size:11px;color:var(--color-text-muted);">Web style guide · internal reference</div>
+  </div>
+
+</main>
+
+<script>
+// Nav scroll highlighting
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.doc-nav a');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) cur = s.id; });
+  navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+});
+
+// Slider sync
+const rSlider = document.getElementById('rSlider');
+const rVal    = document.getElementById('rVal');
+if (rSlider) {
+  rSlider.addEventListener('input', () => rVal.value = rSlider.value);
+  rVal.addEventListener('input', () => rSlider.value = rVal.value);
+}
+
+// Theme toggle (header preview + full page)
+let dark = false;
+function toggleTheme() {
+  dark = !dark;
+  document.body.dataset.theme = dark ? 'dark' : 'light';
+  const pill = document.getElementById('themeToggle');
+  if (pill) pill.classList.toggle('dark', dark);
+}
+</script>
+</body>
+</html>

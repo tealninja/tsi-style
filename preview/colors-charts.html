@@ -1,0 +1,24 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+body{margin:0;padding:24px;background:var(--color-bg)}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sw{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--color-text-secondary);background:var(--color-surface);padding:8px 12px;border-radius:var(--radius-md);border:0.5px solid var(--color-border)}
+.dot{width:14px;height:14px;border-radius:3px;flex-shrink:0}
+h4{margin-bottom:10px}
+</style></head>
+<body>
+<h4>Chart series sequence</h4>
+<div class="row">
+  <div class="sw"><div class="dot" style="background:#19446C"></div><span><b style="color:var(--color-text-primary)">1</b> Deep blue · anchor</span></div>
+  <div class="sw"><div class="dot" style="background:#00929F"></div><span><b style="color:var(--color-text-primary)">2</b> Teal</span></div>
+  <div class="sw"><div class="dot" style="background:#809848"></div><span><b style="color:var(--color-text-primary)">3</b> Sage</span></div>
+  <div class="sw"><div class="dot" style="background:#C4A230"></div><span><b style="color:var(--color-text-primary)">4</b> Amber</span></div>
+  <div class="sw"><div class="dot" style="background:#C05234"></div><span><b style="color:var(--color-text-primary)">5</b> Coral</span></div>
+</div>
+<div style="margin-top:14px;font-size:12px;color:var(--color-text-secondary);line-height:1.7">
+  Horizontal grid lines only · axis lines hidden · <span class="text-mono" style="font-size:11px">rgba(64,64,64,0.08)</span> divider<br>
+  Deep blue is always series 1 — it reads as the reference / primary.
+</div>
+</body></html>

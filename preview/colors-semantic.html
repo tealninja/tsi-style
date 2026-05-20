@@ -1,0 +1,35 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+body{margin:0;padding:24px;background:var(--color-bg)}
+.row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.sw{border-radius:var(--radius-lg);overflow:hidden;border:0.5px solid var(--color-border);background:var(--color-surface)}
+.block{height:56px;display:flex;align-items:center;justify-content:center;font-family:var(--font-ui);font-size:12px;font-weight:500}
+.meta{padding:8px 10px}
+.name{font-size:11px;font-weight:500;color:var(--color-text-primary)}
+.hex{font-family:var(--font-mono);font-size:10px;color:var(--color-text-muted);margin-top:2px}
+.badges{display:flex;gap:6px;padding:10px 10px 0;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;font-size:11px;font-weight:500;padding:3px 8px;border-radius:var(--radius-sm)}
+.b-info{background:rgba(0,162,176,0.12);color:rgb(0,100,110)}
+.b-ok{background:rgba(110,140,52,0.12);color:rgb(60,90,20)}
+.b-warn{background:rgba(196,162,48,0.12);color:rgb(120,100,10)}
+.b-err{background:rgba(192,82,52,0.12);color:rgb(130,50,20)}
+.b-crit{background:rgba(139,26,10,0.12);color:rgb(110,20,8)}
+</style></head>
+<body>
+<div class="badges">
+  <span class="badge b-info">RED III compliant</span>
+  <span class="badge b-ok">CI target met</span>
+  <span class="badge b-warn">Transport review</span>
+  <span class="badge b-err">Grid data stale</span>
+  <span class="badge b-crit">Critical</span>
+</div>
+<div class="row" style="margin-top:12px">
+  <div class="sw"><div class="block" style="background:#00A2B0;color:#fff">Info</div><div class="meta"><div class="name">Info</div><div class="hex">#00A2B0</div></div></div>
+  <div class="sw"><div class="block" style="background:#6E8C34;color:#fff">Success</div><div class="meta"><div class="name">Success</div><div class="hex">#6E8C34</div></div></div>
+  <div class="sw"><div class="block" style="background:#C4A230;color:#fff">Warning</div><div class="meta"><div class="name">Warning</div><div class="hex">#C4A230</div></div></div>
+  <div class="sw"><div class="block" style="background:#C05234;color:#fff">Error</div><div class="meta"><div class="name">Error</div><div class="hex">#C05234</div></div></div>
+  <div class="sw"><div class="block" style="background:#8B1A0A;color:#fff">Critical</div><div class="meta"><div class="name">Critical red</div><div class="hex">#8B1A0A</div></div></div>
+</div>
+</body></html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+body{margin:0;padding:24px;background:var(--color-bg)}
+.g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;max-width:640px}
+.ig{display:flex;flex-direction:column;gap:4px}
+.lbl{font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.05em}
+.in,.sel{height:36px;padding:0 10px;border-radius:6px;border:1px solid rgb(200,198,194);background:#fff;font:400 13px var(--font-ui);color:#404040;outline:none;width:100%}
+.in:focus,.sel:focus{border-color:#00929F;box-shadow:0 0 0 3px rgba(0,146,159,0.15)}
+.sel{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23646464'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px}
+.row{display:flex;align-items:center;gap:10px;margin-top:14px}
+input[type=range]{flex:1;accent-color:#00929F}
+.v{font-family:var(--font-mono);font-size:13px;font-weight:500;color:#19446C;min-width:40px;text-align:right}
+</style></head>
+<body>
+<div class="g">
+  <div class="ig"><label class="lbl">Location</label><input class="in" value="Eugene, OR"></div>
+  <div class="ig"><label class="lbl">Pathway</label><select class="sel"><option>White pellets</option></select></div>
+  <div class="ig"><label class="lbl">Capacity (MW)</label><input class="in" type="number" value="25" style="font-family:var(--font-mono)"></div>
+</div>
+<div class="row" style="max-width:420px">
+  <input type="range" min="10" max="100" value="50">
+  <div class="v">50</div>
+  <span style="font-size:13px;color:var(--color-text-secondary)">mi</span>
+</div>
+</body></html>

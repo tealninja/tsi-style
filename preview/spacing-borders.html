@@ -1,0 +1,19 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+body{margin:0;padding:24px;background:var(--color-bg);display:flex;gap:18px;align-items:center}
+.card{background:#fff;border:0.5px solid var(--color-border);border-radius:8px;padding:14px 18px;flex:1}
+.t{font-size:10px;color:var(--color-text-muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px}
+.desc{font-size:11px;color:var(--color-text-secondary);line-height:1.5}
+.hair{border:0.5px solid rgba(64,64,64,0.12);border-radius:4px;height:28px;margin-top:6px}
+.mid{border:0.5px solid rgba(64,64,64,0.25);border-radius:4px;height:28px;margin-top:6px}
+.in{border:1px solid rgb(200,198,194);border-radius:6px;height:28px;margin-top:6px}
+.none{background:#fff;border-radius:4px;height:28px;margin-top:6px}
+</style></head>
+<body>
+<div class="card"><div class="t">0.5px hairline</div><div class="desc">Default on all cards & dividers.</div><div class="hair"></div></div>
+<div class="card"><div class="t">0.5px mid</div><div class="desc">Stronger division when needed.</div><div class="mid"></div></div>
+<div class="card"><div class="t">1px input border</div><div class="desc">The one exception to hairlines.</div><div class="in"></div></div>
+<div class="card" style="background:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.06)"><div class="t" style="color:#C05234">No shadows</div><div class="desc">Never use drop shadows. Depth = borders only.</div><div class="none"></div></div>
+</body></html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+body{margin:0;padding:24px;background:var(--color-bg)}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.k{background:#fff;border-radius:8px;border:0.5px solid var(--color-border);padding:14px 16px;border-left-width:3px}
+.neutral{border-left-color:#00929F}
+.positive{border-left-color:#6E8C34}
+.caution{border-left-color:#C4A230}
+.flag{border-left-color:#C05234}
+.lbl{font-size:11px;color:var(--color-text-muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px}
+.val{font-family:var(--font-mono);font-size:24px;font-weight:500;color:#19446C;line-height:1.1}
+.sub{font-size:11px;color:var(--color-text-muted);margin-top:4px}
+</style></head>
+<body>
+<div class="g">
+  <div class="k neutral"><div class="lbl">Annual biomass</div><div class="val">297k</div><div class="sub">BDT / year</div></div>
+  <div class="k positive"><div class="lbl">CI score</div><div class="val">−38.4</div><div class="sub">gCO₂e/MJ · RED III</div></div>
+  <div class="k caution"><div class="lbl">Transport</div><div class="val">3.8</div><div class="sub">review needed</div></div>
+  <div class="k flag"><div class="lbl">Grid data</div><div class="val">stale</div><div class="sub">update required</div></div>
+</div>
+<div style="font-size:11px;color:var(--color-text-muted);margin-top:10px">3px left border encodes status — teal neutral · sage positive · amber caution · coral flag</div>
+</body></html>
