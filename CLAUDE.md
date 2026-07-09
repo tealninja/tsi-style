@@ -22,7 +22,9 @@ When you're working in a TSI product repo and you see a `CLAUDE.md` line like *"
 
 | File | When to read it |
 | --- | --- |
-| `colors_and_type.css` | Whenever you need a color, font, spacing, or radius value. Copy the `:root` block into new HTML artifacts. |
+| `colors_and_type.css` | Whenever you need a color, font, spacing, or radius value. Link it first; it's the base-token source of truth. Copy the `:root` block into standalone HTML artifacts. |
+| `ui_kits/components/components.css` | The extensible component library — buttons, badges, inputs, tables, KPIs, cards, modals, drawers, etc. Link it after `colors_and_type.css`. Token-driven; nothing hardcoded. |
+| `ui_kits/components/index.html` | Living gallery of every component in light + dark. Open in a browser. |
 | `TSI Style Guide.html` | Full visual reference — open in browser to see live components. |
 | `TSI Slide Templates.html` + `slide-templates.css` | Slide layouts for decks. |
 | `ui_kits/dashboard/index.html` | Component patterns for dashboards (TSI Intel). KPI tiles, sidebar, charts, inputs. |
@@ -79,17 +81,17 @@ Mostly third-person ("the analysis", "the catchment"). "We" sparingly in proposa
 
 ## When asked to build something new
 
-1. Open `colors_and_type.css` and copy the `:root` block into the new file — that's the token base.
-2. If it's a dashboard: model components after `ui_kits/dashboard/`.
+1. Link `colors_and_type.css` (base tokens), then `ui_kits/components/components.css` (components). For a standalone artifact, copy the `:root` block from `colors_and_type.css` in instead of linking.
+2. If it's a dashboard: use the classes in `ui_kits/components/` (see `index.html` gallery); model layout after `ui_kits/dashboard/`.
 3. If it's a deck: use `TSI Slide Templates.html` + `slide-templates.css`.
 4. If it's web/marketing: model after `reference/TSI_Web_Style_Guide.html`.
 5. Apply the hard rules above. When in doubt, look at how the existing kit solves it — don't invent.
 
 ## When asked to extend the design system itself
 
-- Add new tokens to `colors_and_type.css` `:root` block, not in component files.
+- Add new **base** tokens to `colors_and_type.css` `:root` block. Add **component** tokens (knobs that default to base tokens) at the top of `ui_kits/components/components.css` — never hardcode a value in a component rule.
+- New shared components go in `ui_kits/components/components.css` with a demo added to its `index.html`; verify in both light and dark. Surface/border component tokens that alias a theme-flipping token must be re-declared under `[data-theme="dark"]` so they re-resolve (see the note in `components.css`).
 - Keep the README.md and this CLAUDE.md in sync.
-- New components belong under `ui_kits/<surface>/`.
 - Don't introduce a 6th brand color without explicit approval — the five-anchor palette is the system.
 
 ## Known caveats

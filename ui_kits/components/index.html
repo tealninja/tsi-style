@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TSI Intel · Component library</title>
+<link rel="stylesheet" href="../../colors_and_type.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Gallery chrome only — real components come from components.css */
+  body { margin: 0; background: var(--color-bg); color: var(--color-text-primary); font-family: var(--font-ui); }
+  .gallery-head { display: flex; align-items: center; justify-content: space-between;
+    padding: 0 var(--sp-4); height: var(--header-h); background: var(--tsi-deep-blue);
+    border-bottom: var(--border-hairline) solid var(--tsi-teal); position: sticky; top: 0; z-index: 500; }
+  .gallery-head .t { font: 500 var(--text-small) var(--font-ui); color: rgba(255,255,255,0.85); }
+  .gallery-head .s { font: 400 var(--text-label) var(--font-ui); color: rgba(255,255,255,0.5); }
+  .theme-toggle { display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.6); font-size: 12px; }
+  main { max-width: 1080px; margin: 0 auto; padding: var(--sp-5) var(--sp-4) var(--sp-6); }
+  h2.sec { font: 400 var(--text-h1) var(--font-display); color: var(--color-heading);
+    margin: var(--sp-5) 0 var(--sp-2); padding-bottom: var(--sp-2); border-bottom: 2px solid var(--tsi-teal); }
+  h2.sec:first-of-type { margin-top: 0; }
+  .lede { font-size: var(--text-small); color: var(--color-text-secondary); margin: 0 0 var(--sp-4); max-width: 68ch; line-height: 1.6; }
+  .block { margin-bottom: var(--sp-4); }
+  .block > .cap { font: 500 var(--text-label) var(--font-ui); color: var(--color-text-muted);
+    text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: var(--sp-2); }
+  .demo { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center;
+    padding: var(--sp-3); background: var(--color-surface); border: var(--border-hairline) solid var(--color-border); border-radius: var(--radius-lg); }
+  .demo.col { flex-direction: column; align-items: stretch; }
+</style>
+</head>
+<body data-theme="light">
+
+<header class="gallery-head">
+  <div>
+    <div class="t">Component library</div>
+    <div class="s">tsi-style · token-driven · light + dark</div>
+  </div>
+  <div class="theme-toggle">
+    <span>Light</span>
+    <div class="switch" id="themeSwitch"></div>
+    <span>Dark</span>
+  </div>
+</header>
+
+<main>
+  <p class="lede">Every component below is driven entirely by the tokens in
+    <strong>colors_and_type.css</strong> plus the component tokens in <strong>components.css</strong>.
+    Nothing hardcodes a brand value — change a token and everything here re-skins. Toggle the theme to
+    verify light and dark. Lifted and normalized from the TSI Intel pipeline, torrefaction model, and
+    Japan power dashboards.</p>
+
+  <!-- PRIMITIVES -->
+  <h2 class="sec">Buttons</h2>
+  <div class="block"><div class="cap">Fills &amp; variants</div>
+    <div class="demo">
+      <button class="btn btn-primary">Run calculation</button>
+      <button class="btn btn-teal">Save</button>
+      <button class="btn btn-sage">Export</button>
+      <button class="btn btn-secondary">Reset</button>
+      <button class="btn btn-ghost">See methodology</button>
+      <button class="btn btn-danger">Delete scenario</button>
+      <button class="btn btn-primary" disabled>Disabled</button>
+      <button class="btn btn-sm btn-secondary">Small</button>
+    </div>
+  </div>
+  <div class="block"><div class="cap">On deep-blue surfaces (.btn-hdr)</div>
+    <div class="demo" style="background:var(--tsi-deep-blue)">
+      <button class="btn-hdr">Import</button>
+      <button class="btn-hdr btn-hdr-primary">New opportunity</button>
+    </div>
+  </div>
+
+  <h2 class="sec">Badges, pills &amp; tags</h2>
+  <div class="block"><div class="cap">Semantic badges</div>
+    <div class="demo">
+      <span class="badge badge-info">RED III compliant</span>
+      <span class="badge badge-success">CI target met</span>
+      <span class="badge badge-warning">Transport review</span>
+      <span class="badge badge-error">Grid data stale</span>
+      <span class="badge badge-blue">Proposal</span>
+      <span class="badge badge-neutral">Draft</span>
+    </div>
+  </div>
+  <div class="block"><div class="cap">Pipeline stage pills</div>
+    <div class="demo">
+      <span class="stage-pill stage-lead">Lead</span>
+      <span class="stage-pill stage-qualified">Qualified</span>
+      <span class="stage-pill stage-proposal">Proposal</span>
+      <span class="stage-pill stage-negotiation">Negotiation</span>
+      <span class="stage-pill stage-verbal">Verbal</span>
+      <span class="stage-pill stage-won">PO received</span>
+    </div>
+  </div>
+  <div class="block"><div class="cap">Filter chips &amp; tags</div>
+    <div class="demo">
+      <span class="chip active">All regions</span>
+      <span class="chip">Willamette</span>
+      <span class="chip">Cascades</span>
+      <span class="tag" style="background:var(--tsi-teal)">slash</span>
+      <span class="tag tag-removable" style="background:var(--tsi-sage)">mill residual<span class="tag-x">×</span></span>
+      <span class="formula-chip">CI = e_ec + e_p − e_ccs</span>
+    </div>
+  </div>
+  <div class="block"><div class="cap">Avatars &amp; loaders</div>
+    <div class="demo">
+      <span class="avatar">TJ</span>
+      <span class="avatar avatar-blue">MK</span>
+      <span class="spinner"></span>
+      <span class="typing-dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>
+    </div>
+  </div>
+
+  <h2 class="sec">Forms</h2>
+  <div class="block">
+    <div class="demo col">
+      <div class="form-grid-3">
+        <div class="field"><label class="field-label">Location</label><input class="input" value="Willamette Valley, OR"></div>
+        <div class="field"><label class="field-label">Radius</label><input class="input" type="number" value="50"></div>
+        <div class="field"><label class="field-label">Pathway</label>
+          <select class="select"><option>White pellets</option><option>Light torrefied</option><option>Heavy torrefied</option></select></div>
+      </div>
+      <div class="slider-row">
+        <input type="range" min="10" max="100" value="50" id="rng">
+        <span class="slider-val"><span id="rngv">50</span> mi</span>
+      </div>
+      <div style="display:flex;gap:var(--sp-4);flex-wrap:wrap;align-items:center">
+        <div class="toggle-group">
+          <button class="toggle-opt active">RED II/III</button>
+          <button class="toggle-opt">Japanese MoE</button>
+        </div>
+        <label style="display:flex;gap:6px;align-items:center;font-size:var(--text-small)"><input class="checkbox" type="checkbox" checked> Include mill residuals</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- LAYOUT -->
+  <h2 class="sec">Tabs &amp; toolbar</h2>
+  <div class="block"><div class="cap">On-dark tabs</div>
+    <div class="tabs" id="tabs">
+      <button class="tab active">Overview</button>
+      <button class="tab">Feedstock</button>
+      <button class="tab">Financials</button>
+      <button class="tab">Audit</button>
+    </div>
+  </div>
+  <div class="block"><div class="cap">On-light tabs + toolbar</div>
+    <div class="demo col" style="gap:var(--sp-3)">
+      <div class="tabs-light" id="tabs2" style="align-self:stretch">
+        <button class="tab active">Table</button>
+        <button class="tab">Map</button>
+        <button class="tab">Charts</button>
+      </div>
+      <div class="toolbar" style="margin:0">
+        <div class="toolbar-search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input class="input" placeholder="Search plants…">
+        </div>
+        <select class="select" style="width:auto"><option>All technologies</option></select>
+        <span class="toolbar-count">142 of 297 shown</span>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="sec">Cards &amp; sections</h2>
+  <div class="block">
+    <div class="two-col">
+      <div class="card">
+        <div class="card-header"><span class="card-title">Catchment configuration</span></div>
+        <div class="card-body">
+          <div class="section-label">Feedstock</div>
+          <ul class="bullets">
+            <li>Timber slash — 142,000 BDT/yr</li>
+            <li>Mill residuals — 88,500 BDT/yr</li>
+            <li>Forest thinning — 53,200 BDT/yr</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card card-collapsible" id="cc">
+        <div class="card-header"><span class="card-title">Assumptions</span>
+          <svg class="card-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="card-body">
+          <div class="section-divider">Process</div>
+          <p style="font-size:var(--text-small);color:var(--color-text-secondary);margin:0">Click the header to collapse this card.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="block"><div class="cap">Banners</div>
+    <div class="demo col">
+      <div class="banner banner-info"><strong>Preview mode.</strong> Save and export are disabled until sign-in.</div>
+      <div class="banner banner-warning"><strong>Scenario locked.</strong> Another user is editing this record.</div>
+      <div class="banner banner-error"><strong>Grid data stale.</strong> Utility mix last refreshed 2025.</div>
+    </div>
+  </div>
+  <div class="block"><div class="cap">Empty state</div>
+    <div class="demo"><div class="empty-state" style="margin:0 auto">
+      <svg class="empty-state-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3h18v18H3z"/><path d="M3 9h18M9 21V9"/></svg>
+      <div>No scenarios yet — run a calculation to begin.</div>
+    </div></div>
+  </div>
+
+  <h2 class="sec">Overlays</h2>
+  <div class="block">
+    <div class="demo">
+      <button class="btn btn-primary" id="openModal">Open modal</button>
+      <button class="btn btn-secondary" id="openDrawer">Open drawer</button>
+      <span class="tip" data-tip="CI scores calculated under&#10;RED III Annex V, Part C.">Hover for a tooltip</span>
+    </div>
+  </div>
+
+  <!-- DATA -->
+  <h2 class="sec">KPI tiles &amp; stats</h2>
+  <div class="block">
+    <div class="kpi-row">
+      <div class="kpi kpi-neutral"><div class="kpi-label">Annual biomass</div><div class="kpi-value">297k</div><div class="kpi-sub">BDT/yr available</div></div>
+      <div class="kpi kpi-positive"><div class="kpi-label">CI score</div><div class="kpi-value">−38.4</div><div class="kpi-sub">gCO₂e/MJ · weighted</div></div>
+      <div class="kpi kpi-info"><div class="kpi-label">Renewable grid</div><div class="kpi-value">74%</div><div class="kpi-sub">utility mix · 2025</div></div>
+      <div class="kpi kpi-caution"><div class="kpi-label">Transport</div><div class="kpi-value">3.8</div><div class="kpi-sub">avg truck haul · review</div></div>
+    </div>
+  </div>
+  <div class="block"><div class="cap">Summary bar</div>
+    <div class="summary-bar" style="border-radius:var(--radius-lg);border:var(--border-hairline) solid var(--color-border)">
+      <div class="stat-cell"><div class="stat-label">Plants</div><div class="stat-value">297</div><div class="stat-sub">in catchment</div></div>
+      <div class="stat-cell ok"><div class="stat-label">Compliant</div><div class="stat-value">241</div><div class="stat-sub">CI target met</div></div>
+      <div class="stat-cell amber"><div class="stat-label">Marginal</div><div class="stat-value">38</div><div class="stat-sub">review needed</div></div>
+      <div class="stat-cell warn"><div class="stat-label">Affected</div><div class="stat-value">18</div><div class="stat-sub">below threshold</div></div>
+    </div>
+  </div>
+
+  <h2 class="sec">Data table</h2>
+  <div class="block"><div class="cap">Sortable header · row states · mono numerics</div>
+    <div class="tbl-wrap">
+      <table class="data-table">
+        <thead><tr>
+          <th class="sortable">Plant <span class="sort-icon">↕</span></th>
+          <th>Technology</th>
+          <th class="num sortable sort-desc">Capacity <span class="sort-icon">↓</span></th>
+          <th class="num">Efficiency</th>
+          <th>Status</th>
+        </tr></thead>
+        <tbody>
+          <tr><td><span class="cell-primary">Isogo</span><div class="cell-muted">J-POWER</div></td><td>USC</td><td class="num">1,200</td>
+            <td class="num"><span class="meter"><span class="meter-track sm"><span class="meter-fill" style="width:82%"></span></span><span class="meter-val">45.1%</span></span></td>
+            <td><span class="stage-pill stage-won">Compliant</span></td></tr>
+          <tr class="row-marginal"><td><span class="cell-primary">Hekinan</span><div class="cell-muted">JERA</div></td><td>USC</td><td class="num">4,100</td>
+            <td class="num"><span class="meter"><span class="meter-track sm"><span class="meter-fill" style="width:74%"></span></span><span class="meter-val">43.0%</span></span></td>
+            <td><span class="badge badge-warning">Marginal</span></td></tr>
+          <tr class="row-affected"><td><span class="cell-primary">Takasago</span><div class="cell-muted">J-POWER</div></td><td>SubC</td><td class="num">500</td>
+            <td class="num"><span class="meter"><span class="meter-track sm"><span class="meter-fill" style="width:61%"></span></span><span class="meter-val">38.5%</span></span></td>
+            <td><span class="badge badge-error">Affected</span></td></tr>
+          <tr class="row-iced"><td><span class="cell-primary">Matsushima</span><div class="cell-muted">J-POWER</div></td><td>SubC</td><td class="num">1,000</td><td class="num">39.2%</td><td><span class="badge badge-neutral">Iced</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="block"><div class="cap">Heat table (sensitivity)</div>
+    <table class="heat-table" style="max-width:420px">
+      <thead><tr><th>CI vs. haul</th><th>25 mi</th><th>50 mi</th><th>100 mi</th></tr></thead>
+      <tbody>
+        <tr><td class="cell-mono">White</td><td class="heat-good">−41</td><td class="heat-good">−38</td><td class="heat-warn">−29</td></tr>
+        <tr><td class="cell-mono">Light torr.</td><td class="heat-good">−44</td><td class="heat-warn">−31</td><td class="heat-bad">−18</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="block"><div class="cap">Bar chart · legend · footnotes</div>
+    <div class="panel">
+      <div class="panel-head"><span class="panel-title">Supply by feedstock</span><span class="panel-meta">BDT / year</span></div>
+      <div class="bar-row"><div class="bar-label">Timber slash</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="bar-value">142,000</div></div>
+      <div class="bar-row"><div class="bar-label">Mill residuals</div><div class="bar-track"><div class="bar-fill s2" style="width:62%"></div></div><div class="bar-value">88,500</div></div>
+      <div class="bar-row"><div class="bar-label">Forest thinning</div><div class="bar-track"><div class="bar-fill s3" style="width:37%"></div></div><div class="bar-value">53,200</div></div>
+      <div class="legend" style="margin-top:12px">
+        <span class="legend-item"><span class="legend-dot" style="background:var(--tsi-deep-blue)"></span>Slash</span>
+        <span class="legend-item"><span class="legend-dot" style="background:var(--tsi-teal)"></span>Residuals</span>
+        <span class="legend-item"><span class="legend-dot" style="background:var(--tsi-sage)"></span>Thinning</span>
+      </div>
+      <div class="footnotes" style="margin-top:12px"><strong>Method.</strong> CI scores calculated under RED III Annex V, Part C. Transport reflects truck haul only; rail not available in this corridor.</div>
+    </div>
+  </div>
+</main>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-header"><span class="modal-title">Close opportunity</span>
+      <button class="modal-close" id="closeModal">×</button></div>
+    <div class="modal-body">
+      <div class="field"><label class="field-label">Outcome</label>
+        <select class="select"><option>Won</option><option>Lost</option><option>Iced</option></select></div>
+      <p style="font-size:var(--text-small);color:var(--color-text-secondary);margin-top:var(--sp-3)">The modal, drawer, and confirm dialog all share one overlay pattern — deep-blue header, hairline body, borders-only depth.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" id="cancelModal">Cancel</button>
+      <button class="btn btn-primary">Save outcome</button>
+    </div>
+  </div>
+</div>
+
+<!-- Drawer -->
+<div class="drawer-overlay" id="drawerOv"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-header"><h2>Hekinan Unit 5</h2><button class="drawer-close" id="closeDrawer">×</button></div>
+  <div class="drawer-body">
+    <div class="kpi-strip">
+      <div class="kpi-strip-row"><span class="kpi-strip-label">Capacity</span><span class="kpi-strip-value">4,100 MW</span></div>
+      <div class="kpi-strip-row"><span class="kpi-strip-label">Efficiency</span><span class="kpi-strip-value">43.0%</span></div>
+      <div class="kpi-strip-row"><span class="kpi-strip-label">CI delta</span><span class="kpi-strip-value neg">−31</span></div>
+    </div>
+  </div>
+  <div class="drawer-footer">
+    <button class="btn btn-secondary" style="flex:1">Cancel</button>
+    <button class="btn btn-primary" style="flex:1">Save</button>
+  </div>
+</aside>
+
+<script>
+  const root = document.body;
+  const sw = document.getElementById('themeSwitch');
+  sw.addEventListener('click', () => {
+    const dark = root.dataset.theme === 'dark';
+    root.dataset.theme = dark ? 'light' : 'dark';
+    sw.classList.toggle('on', !dark);
+  });
+  document.getElementById('rng').addEventListener('input', e => document.getElementById('rngv').textContent = e.target.value);
+  document.querySelectorAll('#tabs .tab, #tabs2 .tab').forEach(t => t.addEventListener('click', e => {
+    e.target.parentElement.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+    e.target.classList.add('active');
+  }));
+  document.querySelectorAll('.toggle-group').forEach(g => g.querySelectorAll('.toggle-opt').forEach(b => b.addEventListener('click', () => {
+    g.querySelectorAll('.toggle-opt').forEach(x => x.classList.remove('active')); b.classList.add('active');
+  })));
+  document.getElementById('cc').querySelector('.card-header').addEventListener('click', function(){ this.parentElement.classList.toggle('card-collapsed'); });
+  const modal = document.getElementById('modal');
+  document.getElementById('openModal').addEventListener('click', () => modal.classList.add('open'));
+  document.getElementById('closeModal').addEventListener('click', () => modal.classList.remove('open'));
+  document.getElementById('cancelModal').addEventListener('click', () => modal.classList.remove('open'));
+  modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+  const drawer = document.getElementById('drawer'), ov = document.getElementById('drawerOv');
+  const openD = () => { drawer.classList.add('open'); ov.classList.add('open'); };
+  const closeD = () => { drawer.classList.remove('open'); ov.classList.remove('open'); };
+  document.getElementById('openDrawer').addEventListener('click', openD);
+  document.getElementById('closeDrawer').addEventListener('click', closeD);
+  ov.addEventListener('click', closeD);
+</script>
+</body>
+</html>
