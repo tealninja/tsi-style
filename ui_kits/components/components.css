@@ -666,3 +666,50 @@
 .text-mono { font-family: var(--font-mono); }
 .text-pos { color: var(--tsi-teal); }
 .text-neg { color: var(--tsi-coral); }
+
+/* ============================================================
+   6 · DATA VISUALIZATION containers
+   Chart shells + shared SVG mark classes. Categorical hues are
+   the brand anchors (CVD-separated); every mark is paired with a
+   direct label or legend, never color alone.
+   ============================================================ */
+
+/* Categorical fills / strokes for SVG marks */
+.fill-deep-blue { fill: var(--tsi-deep-blue); }
+.fill-teal      { fill: var(--tsi-teal); }
+.fill-sage      { fill: var(--tsi-sage); }
+.fill-amber     { fill: var(--tsi-amber); }
+.fill-coral     { fill: var(--tsi-coral); }
+.stroke-coral   { stroke: var(--tsi-coral); }
+.stroke-teal    { stroke: var(--tsi-teal); }
+[data-theme="dark"] .fill-deep-blue { fill: var(--tsi-teal-dark); }  /* deep-blue recedes on dark; lift it */
+
+/* Shared chart chrome */
+.viz-axis  { stroke: var(--color-border-mid); stroke-width: 1; }
+.viz-grid  { stroke: var(--color-border); stroke-width: 1; }
+.viz-label { font: 400 10px var(--font-mono); fill: var(--color-text-muted); }
+.viz-tick  { font: 400 9px var(--font-mono); fill: var(--color-text-muted); }
+.viz-axis-title { font: 500 10px var(--font-ui); fill: var(--color-text-secondary);
+  text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* Sankey */
+.sankey { display: block; width: 100%; height: auto; }
+.sankey-link { fill-opacity: 0.4; transition: fill-opacity var(--transition); }
+.sankey-link:hover { fill-opacity: 0.62; }
+.sankey-node { rx: 1; }
+.sankey-node-label { font: 400 11px var(--font-ui); fill: var(--color-text-primary); }
+.sankey-node-val { font: 500 10px var(--font-mono); fill: var(--color-text-muted); }
+
+/* Climatogram (and other line+bar climate diagrams) */
+.climatogram { display: block; width: 100%; height: auto; }
+.clima-bar { fill: var(--tsi-teal); fill-opacity: 0.85; }
+.clima-line { fill: none; stroke: var(--tsi-coral); stroke-width: 2; }
+.clima-dot { fill: var(--color-surface); stroke: var(--tsi-coral); stroke-width: 2; }
+
+/* Map (Leaflet container, TSI-styled) */
+.map-wrap { overflow: hidden; border: var(--border-hairline) solid var(--color-border); border-radius: var(--card-radius); }
+.map { width: 100%; height: 300px; background: var(--color-bg); }
+.leaflet-container { font-family: var(--font-ui) !important; background: var(--color-bg) !important; }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { border-radius: var(--radius-md); }
+.leaflet-popup-content { font: 400 var(--text-small) var(--font-ui); color: var(--color-text-primary); }
+.map-pin { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--color-surface); }

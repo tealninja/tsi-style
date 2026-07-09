@@ -58,6 +58,15 @@ update when you change the style — so that's the quality bar for anything adde
 | **Layout** | `.app-header`, `.brand-badge`, `.tabs` / `.tabs-light` / `.tab`, `.toolbar`, `.sidebar` / `.group`, `.card` (+ `.card-collapsible`), `.panel`, `.collapse-section` (accordion), `.subsection`, `.group-header`, `.section-divider` / `.section-label` / `.section-header`, `.banner`, `.empty-state` |
 | **Overlays** | `.modal-overlay` / `.modal`, `.confirm-box`, `.drawer`, `.menu`, `.tip` (tooltip) |
 | **Data display** | `.kpi` / `.kpi-row`, `.kpi-strip`, `.summary-bar` / `.stat-cell`, `.stat-mini`, `.data-table` (sortable, row states, compact, editable cells), `.heat-table`, `.meter`, `.bar-row`, `.legend`, `.footnotes`, `.bullets`, `.feed-item`, `.status-*` |
+| **Data visualization** | `.climatogram` (dual-axis temp/precip), `.sankey` (`.sankey-link` / `.sankey-node`), `.map-wrap` / `.map` (Leaflet), plus shared SVG marks `.fill-*` / `.viz-axis` / `.viz-label` |
+
+The gallery labels every component with its **name and class** next to a live display, so it doubles as
+the class reference. The data-viz samples (climatogram, Sankey, Leaflet catchment map) show how richer
+charts wear the TSI palette — categorical hues are the brand anchors (colorblind-separated per the
+`dataviz` skill's validator) and every mark carries a direct label or legend, never colour alone. The
+Sankey and climatogram are self-contained inline SVG; the map pulls **Leaflet from a CDN** (the one
+external dependency) and swaps CARTO light/dark tiles with the theme — it falls back gracefully when
+offline.
 
 ## House rules baked in
 
