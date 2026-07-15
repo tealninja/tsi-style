@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TSI Intel · Component library</title>
+<link rel="stylesheet" href="../../colors_and_type.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  /* Gallery chrome only — real components come from components.css */
+  body { margin: 0; background: var(--color-bg); color: var(--color-text-primary); font-family: var(--font-ui); }
+  .gallery-head { display: flex; align-items: center; justify-content: space-between;
+    padding: 0 var(--sp-4); height: var(--header-h); background: var(--tsi-deep-blue);
+    border-bottom: var(--border-hairline) solid var(--tsi-teal); position: sticky; top: 0; z-index: 500; }
+  .gallery-head .t { font: 500 var(--text-small) var(--font-ui); color: rgba(255,255,255,0.85); }
+  .gallery-head .s { font: 400 var(--text-label) var(--font-ui); color: rgba(255,255,255,0.5); }
+  .theme-toggle { display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.6); font-size: 12px; }
+  main { max-width: 1080px; margin: 0 auto; padding: var(--sp-5) var(--sp-4) var(--sp-6); }
+  h2.sec { font: 400 var(--text-h1) var(--font-display); color: var(--color-heading);
+    margin: var(--sp-5) 0 var(--sp-2); padding-bottom: var(--sp-2); border-bottom: 2px solid var(--tsi-teal); }
+  h2.sec:first-of-type { margin-top: 0; }
+  .lede { font-size: var(--text-small); color: var(--color-text-secondary); margin: 0 0 var(--sp-4); max-width: 68ch; line-height: 1.6; }
+  .block { margin-bottom: var(--sp-4); }
+  .block-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); margin-bottom: var(--sp-2); flex-wrap: wrap; }
+  .block-head .name { font: 500 var(--text-small) var(--font-ui); color: var(--color-heading); }
+  .block-head .cls { font: 400 var(--text-label) var(--font-mono); color: var(--color-text-muted);
+    background: var(--tint-teal-soft); border: var(--border-hairline) solid var(--color-border);
+    padding: 2px 7px; border-radius: var(--radius-sm); }
+  .demo { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center;
+    padding: var(--sp-3); background: var(--color-surface); border: var(--border-hairline) solid var(--color-border); border-radius: var(--radius-lg); }
+  .demo.col { flex-direction: column; align-items: stretch; }
+  /* Getting started + how-to */
+  .getting-started { background: var(--color-surface); border: var(--border-hairline) solid var(--color-border);
+    border-radius: var(--radius-lg); padding: var(--sp-3); margin: 0 0 var(--sp-5); }
+  .getting-started h3 { font: 500 var(--text-small) var(--font-ui); color: var(--color-heading);
+    text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 var(--sp-2); }
+  .getting-started p { font-size: var(--text-small); color: var(--color-text-secondary); margin: 0 0 var(--sp-2); line-height: 1.6; }
+  .code-wrap { position: relative; }
+  .code-wrap pre { margin: 0; padding: 12px 14px; overflow-x: auto; background: var(--color-bg);
+    border: var(--border-hairline) solid var(--color-border); border-radius: var(--radius-md);
+    font: 400 12px/1.55 var(--font-mono); color: var(--color-text-primary); }
+  .copy-btn { position: absolute; top: 8px; right: 8px; padding: 3px 9px; cursor: pointer;
+    font: 500 10px var(--font-ui); color: var(--color-text-secondary); background: var(--color-surface);
+    border: var(--border-hairline) solid var(--color-border-mid); border-radius: var(--radius-sm); transition: all var(--transition); }
+  .copy-btn:hover { border-color: var(--tsi-teal); color: var(--tsi-teal); }
+  .copy-btn.done { color: var(--tsi-succ-green); border-color: var(--tsi-succ-green); }
+  details.howto { margin-top: var(--sp-2); }
+  details.howto > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px;
+    font: 500 10px var(--font-ui); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.06em;
+    padding: 3px 0; user-select: none; }
+  details.howto > summary::-webkit-details-marker { display: none; }
+  details.howto > summary::before { content: "▸"; font-size: 9px; transition: transform 0.15s; }
+  details.howto[open] > summary::before { transform: rotate(90deg); }
+  details.howto .code-wrap { margin-top: var(--sp-1); }
+</style>
+</head>
+<body data-theme="light">
+
+<header class="gallery-head">
+  <div>
+    <div class="t">Component library</div>
+    <div class="s">tsi-style · token-driven · light + dark</div>
+  </div>
+  <div class="theme-toggle">
+    <span>Light</span>
+    <div class="switch" id="themeSwitch"></div>
+    <span>Dark</span>
+  </div>
+</header>
+
+<main>
+  <p class="lede">Each component below shows its <strong>name and class</strong> alongside a live display.
+    Everything is driven entirely by the tokens in <strong>colors_and_type.css</strong> plus the component
+    tokens in <strong>components.css</strong> — nothing hardcodes a brand value, so changing a token re-skins
+    the whole page. Toggle the theme (top-right) to verify light and dark. Lifted and normalized from the
+    TSI Intel pipeline, torrefaction model, and Japan power dashboards.</p>
+
+  <div class="getting-started">
+    <h3>Getting started</h3>
+    <p>Link the base tokens first, then the component library. Then use the classes — every component below
+      has a <strong>Markup</strong> snippet you can expand and copy.</p>
+    <div class="code-wrap"><pre>&lt;link rel="stylesheet" href="colors_and_type.css"&gt;
+&lt;link rel="stylesheet" href="ui_kits/components/components.css"&gt;
+
+&lt;!-- then, anywhere in your page --&gt;
+&lt;button class="btn btn-primary"&gt;Run calculation&lt;/button&gt;</pre></div>
+    <p style="margin:var(--sp-2) 0 0">Dark mode: set <code class="cls">data-theme="dark"</code> on <code class="cls">&lt;body&gt;</code>
+      (or <code class="cls">&lt;html&gt;</code>). Override any component token (e.g. <code class="cls">--btn-radius</code>,
+      <code class="cls">--kpi-value-size</code>) in your own <code class="cls">:root</code> to retune without touching the library.</p>
+  </div>
+
+  <!-- PRIMITIVES -->
+  <h2 class="sec">Buttons</h2>
+  <div class="block">
+    <div class="block-head"><span class="name">Fills &amp; variants</span><code class="cls">.btn .btn-primary .btn-teal .btn-sage .btn-secondary .btn-ghost .btn-danger .btn-sm</code></div>
+    <div class="demo">
+      <button class="btn btn-primary">Run calculation</button>
+      <button class="btn btn-teal">Save</button>
+      <button class="btn btn-sage">Export</button>
+      <button class="btn btn-secondary">Reset</button>
+      <button class="btn btn-ghost">See methodology</button>
+      <button class="btn btn-danger">Delete scenario</button>
+      <button class="btn btn-primary" disabled>Disabled</button>
+      <button class="btn btn-sm btn-secondary">Small</button>
+    </div>
+  </div>
+  <div class="block">
+    <div class="block-head"><span class="name">On deep-blue surfaces</span><code class="cls">.btn-hdr .btn-hdr-primary</code></div>
+    <div class="demo" style="background:var(--tsi-deep-blue)">
+      <button class="btn-hdr">Import</button>
+      <button class="btn-hdr btn-hdr-primary">New opportunity</button>
+    </div>
+  </div>
+
+  <h2 class="sec">Badges, pills &amp; tags</h2>
+  <div class="block">
+    <div class="block-head"><span class="name">Semantic badges</span><code class="cls">.badge .badge-info .badge-success .badge-warning .badge-error</code></div>
+    <div class="demo">
+      <span class="badge badge-info">RED III compliant</span>
+      <span class="badge badge-success">CI target met</span>
+      <span class="badge badge-warning">Transport review</span>
+      <span class="badge badge-error">Grid data stale</span>
+      <span class="badge badge-blue">Proposal</span>
+      <span class="badge badge-neutral">Draft</span>
+    </div>
+  </div>
+  <div class="block">
+    <div class="block-head"><span class="name">Pipeline stage pills</span><code class="cls">.stage-pill .stage-lead …</code></div>
+    <div class="demo">
+      <span class="stage-pill stage-lead">Lead</span>
+      <span class="stage-pill stage-qualified">Qualified</span>
+      <span class="stage-pill stage-proposal">Proposal</span>
+      <span class="stage-pill stage-negotiation">Negotiation</span>
+      <span class="stage-pill stage-verbal">Verbal</span>
+      <span class="stage-pill stage-won">PO received</span>
+    </div>
+  </div>
+  <div class="block">
+    <div class="block-head"><span class="name">Filter chips, tags &amp; formula chip</span><code class="cls">.chip .tag .tag-removable .formula-chip</code></div>
+    <div class="demo">
+      <span class="chip active">All regions</span>
+      <span class="chip">Willamette</span>
+      <span class="chip">Cascades</span>
+      <span class="tag" style="background:var(--tsi-teal)">slash</span>
+      <span class="tag tag-removable" style="background:var(--tsi-sage)">mill residual<span class="tag-x">×</span></span>
+      <span class="formula-chip">CI = e_ec + e_p − e_ccs</span>
+    </div>
+  </div>
+  <div class="block">
+    <div class="block-head"><span class="name">Avatars &amp; loaders</span><code class="cls">.avatar .spinner .typing-dots</code></div>
+    <div class="demo">
+      <span class="avatar">TJ</span>
+      <span class="avatar avatar-blue">MK</span>
+      <span class="spinner"></span>
+      <span class="typing-dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>
+    </div>
+  </div>
+
+  <h2 class="sec">Forms</h2>
+  <div class="block">
+    <div class="block-head"><span class="name">Fields, select, slider, toggle group, checkbox</span><code class="cls">.field .input .select .slider-row .toggle-group .checkbox</code></div>
+    <div class="demo col">
+      <div class="form-grid-3">
+        <div class="field"><label class="field-label">Location</label><input class="input" value="Willamette Valley, OR"></div>
+        <div class="field"><label class="field-label">Radius</label><input class="input" type="number" value="50"></div>
+        <div class="field"><label class="field-label">Pathway</label>
+          <select class="select"><option>White pellets</option><option>Light torrefied</option><option>Heavy torrefied</option></select></div>
+      </div>
+      <div class="slider-row">
+        <input type="range" min="10" max="100" value="50" id="rng">
+        <span class="slider-val"><span id="rngv">50</span> mi</span>
+      </div>
+      <div style="display:flex;gap:var(--sp-4);flex-wrap:wrap;align-items:center">
+        <div class="toggle-group">
+          <button class="toggle-opt active">RED II/III</button>
+          <button class="toggle-opt">Japanese MoE</button>
+        </div>
+        <label style="display:flex;gap:6px;align-items:center;font-size:var(--text-small)"><input class="checkbox" type="checkbox" checked> Include mill residuals</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- LAYOUT -->
+  <h2 class="sec">Tabs &amp; toolbar</h2>
+  <div class="block">
+    <div class="block-head"><span class="name">On-dark tabs</span><code class="cls">.tabs .tab</code></div>
+    <div class="tabs" id="tabs">
+      <button class="tab active">Overview</button>
+      <button class="tab">Feedstock</button>
+      <button class="tab">Financials</button>
+      <button class="tab">Audit</button>
+    </div>
+  </div>
+  <div class="block">
+    <div class="block-head"><span class="name">On-light tabs + toolbar</span><code class="cls">.tabs-light .toolbar .toolbar-search .toolbar-count</code></div>
+    <div class="demo col" style="gap:var(--sp-3)">
+      <div class="tabs-light" id="tabs2" style="align-self:stretch">
+        <button class="tab active">Table</button>
+        <button class="tab">Map</button>
+        <button class="tab">Charts</button>
+      </div>
+      <div class="toolbar" style="margin:0">
+        <div class="toolbar-search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input class="input" placeholder="Search plants…">
+        </div>
+        <select class="select" style="width:auto"><option>All technologies</option></select>
+        <span class="toolbar-count">142 of 297 shown</span>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="sec">Cards &amp; sections</h2>
+  <div class="block">
+    <div class="block-head"><span class="name">Card &amp; collapsible card</span><code class="cls">.card .card-header .card-body .card-collapsible</code></div>
+    <div class="two-col">
+      <div class="card">
+        <div class="card-header"><span class="card-title">Catchment configuration</span></div>
+        <div class="card-body">
+          <div class="section-label">Feedstock</div>
+          <ul class="bullets">
+            <li>Timber slash — 142,000 BDT/yr</li>
+            <li>Mill residuals — 88,500 BDT/yr</li>
+            <li>Forest thinning — 53,200 BDT/yr</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card card-collapsible" id="cc">
+        <div class="card-header"><span class="card-title">Assumptions</span>
+          <svg class="card-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="card-body">
+          <div class="section-divider">Process</div>
+          <p style="font-size:var(--text-small);color:var(--color-text-secondary);margin:0">Click the header to collapse this card.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="block">
+    <div class="block-head"><span class="name">Banners</span><code class="cls">.banner .banner-info .banner-warning .banner-error</code></div>
+    <div class="demo col">
+      <div class="banner banner-info"><strong>Preview mode.</strong> Save and export are disabled until sign-in.</div>
+      <div class="banner banner-warning"><strong>Scenario locked.</strong> Another user is editing this record.</div>
+      <div class="banner banner-error"><strong>Grid data stale.</strong> Utility mix last refreshed 2025.</div>
+    </div>
+  </div>
+  <div class="block">
+    <div class="block-head"><span class="name">Empty state</span><code class="cls">.empty-state .empty-state-icon</code></div>
+    <div class="demo"><div class="empty-state" style="margin:0 auto">
+      <svg class="empty-state-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3h18v18H3z"/><path d="M3 9h18M9 21V9"/></svg>
+      <div>No scenarios yet — run a calculation to begin.</div>
+    </div></div>
+  </div>
+
+  <h2 class="sec">Overlays</h2>
+  <div class="block">
+    <div class="block-head"><span class="name">Modal, drawer &amp; tooltip</span><code class="cls">.modal .drawer .tip</code></div>
+    <div class="demo">
+      <button class="btn btn-primary" id="openModal">Open modal</button>
+      <button class="btn btn-secondary" id="openDrawer">Open drawer</button>
+      <span class="tip" data-tip="CI scores calculated under&#10;RED III Annex V, Part C.">Hover for a tooltip</span>
+    </div>
+  </div>
+
+  <!-- DATA -->
+  <h2 class="sec">KPI tiles &amp; stats</h2>
+  <div class="block">
+    <div class="block-head"><span class="name">KPI tiles</span><code class="cls">.kpi-row .kpi .kpi-neutral .kpi-positive .kpi-caution .kpi-info</code></div>
+    <div class="kpi-row">
+      <div class="kpi kpi-neutral"><div class="kpi-label">Annual biomass</div><div class="kpi-value">297k</div><div class="kpi-sub">BDT/yr available</div></div>
+      <div class="kpi kpi-positive"><div class="kpi-label">CI score</div><div class="kpi-value">−38.4</div><div class="kpi-sub">gCO₂e/MJ · weighted</div></div>
+      <div class="kpi kpi-info"><div class="kpi-label">Renewable grid</div><div class="kpi-value">74%</div><div class="kpi-sub">utility mix · 2025</div></div>
+      <div class="kpi kpi-caution"><div class="kpi-label">Transport</div><div class="kpi-value">3.8</div><div class="kpi-sub">avg truck haul · review</div></div>
+    </div>
+  </div>
+  <div class="block">
+    <div class="block-head"><span class="name">Summary bar</span><code class="cls">.summary-bar .stat-cell .stat-value</code></div>
+    <div class="summary-bar" style="border-radius:var(--radius-lg);border:var(--border-hairline) solid var(--color-border)">
+      <div class="stat-cell"><div class="stat-label">Plants</div><div class="stat-value">297</div><div class="stat-sub">in catchment</div></div>
+      <div class="stat-cell ok"><div class="stat-label">Compliant</div><div class="stat-value">241</div><div class="stat-sub">CI target met</div></div>
+      <div class="stat-cell amber"><div class="stat-label">Marginal</div><div class="stat-value">38</div><div class="stat-sub">review needed</div></div>
+      <div class="stat-cell warn"><div class="stat-label">Affected</div><div class="stat-value">18</div><div class="stat-sub">below threshold</div></div>
+    </div>
+  </div>
+
+  <h2 class="sec">Data table</h2>
+  <div class="block">
+    <div class="block-head"><span class="name">Sortable header · row states · mono numerics</span><code class="cls">.tbl-wrap .data-table .num .sortable .row-affected .row-marginal .row-iced</code></div>
+    <div class="tbl-wrap">
+      <table class="data-table">
+        <thead><tr>
+          <th class="sortable">Plant <span class="sort-icon">↕</span></th>
+          <th>Technology</th>
+          <th class="num sortable sort-desc">Capacity <span class="sort-icon">↓</span></th>
+          <th class="num">Efficiency</th>
+          <th>Status</th>
+        </tr></thead>
+        <tbody>
+          <tr><td><span class="cell-primary">Isogo</span><div class="cell-muted">J-POWER</div></td><td>USC</td><td class="num">1,200</td>
+            <td class="num"><span class="meter"><span class="meter-track sm"><span class="meter-fill" style="width:82%"></span></span><span class="meter-val">45.1%</span></span></td>
+            <td><span class="stage-pill stage-won">Compliant</span></td></tr>
+          <tr class="row-marginal"><td><span class="cell-primary">Hekinan</span><div class="cell-muted">JERA</div></td><td>USC</td><td class="num">4,100</td>
+            <td class="num"><span class="meter"><span class="meter-track sm"><span class="meter-fill" style="width:74%"></span></span><span class="meter-val">43.0%</span></span></td>
+            <td><span class="badge badge-warning">Marginal</span></td></tr>
+          <tr class="row-affected"><td><span class="cell-primary">Takasago</span><div class="cell-muted">J-POWER</div></td><td>SubC</td><td class="num">500</td>
+            <td class="num"><span class="meter"><span class="meter-track sm"><span class="meter-fill" style="width:61%"></span></span><span class="meter-val">38.5%</span></span></td>
+            <td><span class="badge badge-error">Affected</span></td></tr>
+          <tr class="row-iced"><td><span class="cell-primary">Matsushima</span><div class="cell-muted">J-POWER</div></td><td>SubC</td><td class="num">1,000</td><td class="num">39.2%</td><td><span class="badge badge-neutral">Iced</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="block">
+    <div class="block-head"><span class="name">Heat table (sensitivity)</span><code class="cls">.heat-table .heat-good .heat-warn .heat-bad</code></div>
+    <table class="heat-table" style="max-width:420px">
+      <thead><tr><th>CI vs. haul</th><th>25 mi</th><th>50 mi</th><th>100 mi</th></tr></thead>
+      <tbody>
+        <tr><td class="cell-mono">White</td><td class="heat-good">−41</td><td class="heat-good">−38</td><td class="heat-warn">−29</td></tr>
+        <tr><td class="cell-mono">Light torr.</td><td class="heat-good">−44</td><td class="heat-warn">−31</td><td class="heat-bad">−18</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="block">
+    <div class="block-head"><span class="name">Bar chart · legend · footnotes</span><code class="cls">.panel .bar-row .legend .footnotes</code></div>
+    <div class="panel">
+      <div class="panel-head"><span class="panel-title">Supply by feedstock</span><span class="panel-meta">BDT / year</span></div>
+      <div class="bar-row"><div class="bar-label">Timber slash</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="bar-value">142,000</div></div>
+      <div class="bar-row"><div class="bar-label">Mill residuals</div><div class="bar-track"><div class="bar-fill s2" style="width:62%"></div></div><div class="bar-value">88,500</div></div>
+      <div class="bar-row"><div class="bar-label">Forest thinning</div><div class="bar-track"><div class="bar-fill s3" style="width:37%"></div></div><div class="bar-value">53,200</div></div>
+      <div class="legend" style="margin-top:12px">
+        <span class="legend-item"><span class="legend-dot" style="background:var(--tsi-deep-blue)"></span>Slash</span>
+        <span class="legend-item"><span class="legend-dot" style="background:var(--tsi-teal)"></span>Residuals</span>
+        <span class="legend-item"><span class="legend-dot" style="background:var(--tsi-sage)"></span>Thinning</span>
+      </div>
+      <div class="footnotes" style="margin-top:12px"><strong>Method.</strong> CI scores calculated under RED III Annex V, Part C. Transport reflects truck haul only; rail not available in this corridor.</div>
+    </div>
+  </div>
+
+  <!-- DATA VISUALIZATION -->
+  <h2 class="sec">Data visualization</h2>
+  <p class="lede" style="margin-bottom:var(--sp-3)">Richer chart samples with TSI-styled containers. Categorical hues are the brand
+    anchors (colorblind-separated) and every mark carries a direct label or legend — never colour alone.</p>
+
+  <div class="block">
+    <div class="block-head"><span class="name">Climatogram</span><code class="cls">.climatogram .clima-bar .clima-line .clima-dot</code></div>
+    <div class="panel">
+      <div class="panel-head"><span class="panel-title">Seattle, WA — climate normals</span><span class="panel-meta">1991–2020</span></div>
+      <svg class="climatogram" id="climatogram" viewBox="0 0 640 260" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Monthly temperature and precipitation"></svg>
+      <div class="legend" style="margin-top:8px">
+        <span class="legend-item"><span class="legend-dot" style="background:var(--tsi-teal)"></span>Precipitation (mm)</span>
+        <span class="legend-item"><span class="legend-dot" style="background:var(--tsi-coral)"></span>Mean temperature (°C)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-head"><span class="name">Sankey — mass/energy flow</span><code class="cls">.sankey .sankey-link .sankey-node</code></div>
+    <div class="panel">
+      <div class="panel-head"><span class="panel-title">Torrefaction mass balance</span><span class="panel-meta">BDT/yr · illustrative</span></div>
+      <svg class="sankey" id="sankey" viewBox="0 0 640 280" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Feedstock to product mass flow"></svg>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-head"><span class="name">Leaflet map</span><code class="cls">.map-wrap .map</code></div>
+    <div class="panel">
+      <div class="panel-head"><span class="panel-title">Catchment map</span><span class="panel-meta">50 mi radius · feedstock sources</span></div>
+      <div class="map-wrap"><div class="map" id="map"></div></div>
+      <div class="legend" style="margin-top:10px">
+        <span class="legend-item"><span class="legend-dot" style="background:var(--tsi-deep-blue)"></span>Plant site</span>
+        <span class="legend-item"><span class="legend-dot" style="background:var(--tsi-teal)"></span>Mill</span>
+        <span class="legend-item"><span class="legend-dot" style="background:var(--tsi-sage)"></span>Forest source</span>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-header"><span class="modal-title">Close opportunity</span>
+      <button class="modal-close" id="closeModal">×</button></div>
+    <div class="modal-body">
+      <div class="field"><label class="field-label">Outcome</label>
+        <select class="select"><option>Won</option><option>Lost</option><option>Iced</option></select></div>
+      <p style="font-size:var(--text-small);color:var(--color-text-secondary);margin-top:var(--sp-3)">The modal, drawer, and confirm dialog all share one overlay pattern — deep-blue header, hairline body, borders-only depth.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" id="cancelModal">Cancel</button>
+      <button class="btn btn-primary">Save outcome</button>
+    </div>
+  </div>
+</div>
+
+<!-- Drawer -->
+<div class="drawer-overlay" id="drawerOv"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-header"><h2>Hekinan Unit 5</h2><button class="drawer-close" id="closeDrawer">×</button></div>
+  <div class="drawer-body">
+    <div class="kpi-strip">
+      <div class="kpi-strip-row"><span class="kpi-strip-label">Capacity</span><span class="kpi-strip-value">4,100 MW</span></div>
+      <div class="kpi-strip-row"><span class="kpi-strip-label">Efficiency</span><span class="kpi-strip-value">43.0%</span></div>
+      <div class="kpi-strip-row"><span class="kpi-strip-label">CI delta</span><span class="kpi-strip-value neg">−31</span></div>
+    </div>
+  </div>
+  <div class="drawer-footer">
+    <button class="btn btn-secondary" style="flex:1">Cancel</button>
+    <button class="btn btn-primary" style="flex:1">Save</button>
+  </div>
+</aside>
+
+<script>
+  /* ── Auto-generate a copyable "Markup" how-to under each block ── */
+  (function(){
+    const VOID = new Set(['input','img','br','hr','source','meta','link','area','col']);
+    function fmt(node, ind){
+      const pad='  '.repeat(ind);
+      if(node.nodeType===3){ const t=node.textContent.replace(/\s+/g,' ').trim(); return t?pad+t+'\n':''; }
+      if(node.nodeType!==1) return '';
+      const tag=node.tagName.toLowerCase();
+      const attrs=[...node.attributes].map(a=>a.value===''?` ${a.name}`:` ${a.name}="${a.value}"`).join('');
+      if(tag==='svg') return `${pad}<svg${attrs}>…</svg>\n`;
+      if(VOID.has(tag)) return `${pad}<${tag}${attrs}>\n`;
+      const kids=[...node.childNodes];
+      if(kids.filter(k=>k.nodeType===1).length===0){
+        const txt=node.textContent.replace(/\s+/g,' ').trim();
+        return `${pad}<${tag}${attrs}>${txt}</${tag}>\n`;
+      }
+      let s=`${pad}<${tag}${attrs}>\n`;
+      kids.forEach(k=>s+=fmt(k,ind+1));
+      return s+`${pad}</${tag}>\n`;
+    }
+    function snippetFor(block){
+      const head=block.querySelector('.block-head');
+      let node=head?head.nextElementSibling:block.firstElementChild;
+      while(node && node.tagName==='SCRIPT') node=node.nextElementSibling;
+      if(!node) return '';
+      let src = node.classList.contains('demo') ? [...node.children] : [node];
+      if(block.querySelector('#openModal')){
+        ['modal','drawerOv','drawer'].forEach(id=>{ const el=document.getElementById(id); if(el) src.push(el); });
+      }
+      return src.map(n=>fmt(n,0)).join('').trimEnd();
+    }
+    document.querySelectorAll('main .block').forEach(block=>{
+      const code=snippetFor(block);
+      if(!code) return;
+      const det=document.createElement('details'); det.className='howto';
+      const sum=document.createElement('summary'); sum.textContent='Markup';
+      const wrap=document.createElement('div'); wrap.className='code-wrap';
+      const pre=document.createElement('pre'); pre.textContent=code;
+      wrap.appendChild(pre);
+      det.appendChild(sum); det.appendChild(wrap); block.appendChild(det);
+    });
+    document.querySelectorAll('.code-wrap').forEach(w=>{
+      const btn=document.createElement('button'); btn.className='copy-btn'; btn.type='button'; btn.textContent='Copy';
+      btn.addEventListener('click',()=>{
+        const txt=w.querySelector('pre').textContent;
+        if(navigator.clipboard) navigator.clipboard.writeText(txt);
+        btn.textContent='Copied'; btn.classList.add('done');
+        setTimeout(()=>{ btn.textContent='Copy'; btn.classList.remove('done'); },1200);
+      });
+      w.appendChild(btn);
+    });
+  })();
+
+  const root = document.body;
+  const sw = document.getElementById('themeSwitch');
+  let mapTiles = null, mapObj = null;
+  function applyTiles() {
+    if (!mapObj) return;
+    const dark = root.dataset.theme === 'dark';
+    const url = dark
+      ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
+      : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
+    if (mapTiles) mapObj.removeLayer(mapTiles);
+    mapTiles = L.tileLayer(url, { maxZoom: 19, attribution: '© OpenStreetMap · © CARTO' }).addTo(mapObj);
+  }
+  sw.addEventListener('click', () => {
+    const dark = root.dataset.theme === 'dark';
+    root.dataset.theme = dark ? 'light' : 'dark';
+    sw.classList.toggle('on', !dark);
+    applyTiles();
+  });
+  document.getElementById('rng').addEventListener('input', e => document.getElementById('rngv').textContent = e.target.value);
+  document.querySelectorAll('#tabs .tab, #tabs2 .tab').forEach(t => t.addEventListener('click', e => {
+    e.target.parentElement.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+    e.target.classList.add('active');
+  }));
+  document.querySelectorAll('.toggle-group').forEach(g => g.querySelectorAll('.toggle-opt').forEach(b => b.addEventListener('click', () => {
+    g.querySelectorAll('.toggle-opt').forEach(x => x.classList.remove('active')); b.classList.add('active');
+  })));
+  document.getElementById('cc').querySelector('.card-header').addEventListener('click', function(){ this.parentElement.classList.toggle('card-collapsed'); });
+  const modal = document.getElementById('modal');
+  document.getElementById('openModal').addEventListener('click', () => modal.classList.add('open'));
+  document.getElementById('closeModal').addEventListener('click', () => modal.classList.remove('open'));
+  document.getElementById('cancelModal').addEventListener('click', () => modal.classList.remove('open'));
+  modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+  const drawer = document.getElementById('drawer'), ov = document.getElementById('drawerOv');
+  document.getElementById('openDrawer').addEventListener('click', () => { drawer.classList.add('open'); ov.classList.add('open'); });
+  const closeD = () => { drawer.classList.remove('open'); ov.classList.remove('open'); };
+  document.getElementById('closeDrawer').addEventListener('click', closeD);
+  ov.addEventListener('click', closeD);
+
+  /* ── Climatogram (dual-axis climate diagram) ─────────────── */
+  (function(){
+    const svg = document.getElementById('climatogram');
+    const W=640,H=260, m={l:38,r:44,t:16,b:30};
+    const pw=W-m.l-m.r, ph=H-m.t-m.b;
+    const months=['J','F','M','A','M','J','J','A','S','O','N','D'];
+    const precip=[142,89,94,67,49,38,15,20,39,89,168,156];
+    const temp=[6,7,8,11,14,17,19,20,17,12,8,5];
+    const pMax=200, tMax=30, band=pw/12, bw=22;
+    const yP=v=>m.t+ph*(1-v/pMax), yT=v=>m.t+ph*(1-v/tMax);
+    let s='';
+    // gridlines + left (temp) ticks
+    [0,10,20,30].forEach(t=>{ const y=yT(t); s+=`<line class="viz-grid" x1="${m.l}" y1="${y}" x2="${W-m.r}" y2="${y}"/>`;
+      s+=`<text class="viz-tick" x="${m.l-6}" y="${y+3}" text-anchor="end">${t}</text>`; });
+    // right (precip) ticks
+    [0,100,200].forEach(p=>{ const y=yP(p); s+=`<text class="viz-tick" x="${W-m.r+6}" y="${y+3}" text-anchor="start">${p}</text>`; });
+    // bars
+    precip.forEach((v,i)=>{ const x=m.l+band*i+(band-bw)/2, y=yP(v); s+=`<rect class="clima-bar" x="${x}" y="${y}" width="${bw}" height="${m.t+ph-y}" rx="1"><title>${months[i]}: ${v} mm</title></rect>`; });
+    // temp line + dots
+    const pts=temp.map((v,i)=>`${(m.l+band*i+band/2).toFixed(1)},${yT(v).toFixed(1)}`).join(' ');
+    s+=`<polyline class="clima-line" points="${pts}"/>`;
+    temp.forEach((v,i)=>{ s+=`<circle class="clima-dot" cx="${m.l+band*i+band/2}" cy="${yT(v)}" r="3"><title>${months[i]}: ${v} °C</title></circle>`; });
+    // month labels + axis titles
+    months.forEach((mo,i)=>{ s+=`<text class="viz-tick" x="${m.l+band*i+band/2}" y="${H-m.b+16}" text-anchor="middle">${mo}</text>`; });
+    s+=`<text class="viz-axis-title" x="${m.l-28}" y="${m.t+ph/2}" transform="rotate(-90 ${m.l-28} ${m.t+ph/2})" text-anchor="middle">°C</text>`;
+    s+=`<text class="viz-axis-title" x="${W-m.r+30}" y="${m.t+ph/2}" transform="rotate(90 ${W-m.r+30} ${m.t+ph/2})" text-anchor="middle">mm</text>`;
+    svg.innerHTML=s;
+  })();
+
+  /* ── Sankey (hand-laid; ribbons generated from node defs) ── */
+  (function(){
+    const svg=document.getElementById('sankey');
+    const W=640,H=280, pad=24, nw=14, usable=H-2*pad, gap=8;
+    const sources=[{l:'Timber slash',v:142,c:'deep-blue'},{l:'Mill residuals',v:88,c:'teal'},{l:'Forest thinning',v:53,c:'sage'}];
+    const targets=[{l:'Torrefied pellets',v:0.66,c:'teal'},{l:'Moisture removed',v:0.24,c:'amber'},{l:'Process heat',v:0.10,c:'coral'}];
+    const total=sources.reduce((a,b)=>a+b.v,0);
+    const colH=usable-gap*2, scale=colH/total;
+    const hubX=(W-nw)/2, hubTop=pad+(usable-colH)/2, hubBot=hubTop+colH;
+    // source node y-ranges
+    let y=pad; sources.forEach(s=>{ s.h=s.v*scale; s.y0=y; s.y1=y+s.h; y+=s.h+gap; });
+    // hub left partition = source order
+    let hy=hubTop; sources.forEach(s=>{ s.hy0=hy; s.hy1=hy+s.h; hy+=s.h; });
+    // target node y-ranges (fraction of colH) + hub right partition
+    y=pad; let ry=hubTop; targets.forEach(t=>{ t.h=t.v*colH; t.y0=y; t.y1=y+t.h; y+=t.h+gap; t.hy0=ry; t.hy1=ry+t.h; ry+=t.h; });
+    const band=(x0,a0,b0,x1,a1,b1)=>{const mx=(x0+x1)/2;return `M${x0} ${a0} C${mx} ${a0} ${mx} ${a1} ${x1} ${a1} L${x1} ${b1} C${mx} ${b1} ${mx} ${b0} ${x0} ${b0} Z`;};
+    let s='';
+    // left ribbons
+    sources.forEach(o=> s+=`<path class="sankey-link fill-${o.c}" d="${band(40+nw,o.y0,o.y1,hubX,o.hy0,o.hy1)}"><title>${o.l}: ${o.v}k BDT/yr</title></path>`);
+    // right ribbons
+    targets.forEach(o=> s+=`<path class="sankey-link fill-${o.c}" d="${band(hubX+nw,o.hy0,o.hy1,W-40-nw,o.y0,o.y1)}"><title>${o.l}: ${Math.round(o.v*100)}%</title></path>`);
+    // nodes
+    sources.forEach(o=>{ s+=`<rect class="sankey-node fill-${o.c}" x="40" y="${o.y0}" width="${nw}" height="${o.h}"/>`;
+      s+=`<text class="sankey-node-label" x="${40+nw+6}" y="${(o.y0+o.y1)/2-1}">${o.l}</text>`;
+      s+=`<text class="sankey-node-val" x="${40+nw+6}" y="${(o.y0+o.y1)/2+11}">${o.v}k BDT/yr</text>`; });
+    s+=`<rect class="sankey-node fill-deep-blue" x="${hubX}" y="${hubTop}" width="${nw}" height="${colH}"/>`;
+    s+=`<text class="sankey-node-label" x="${hubX+nw/2}" y="${hubTop-6}" text-anchor="middle">Torrefaction</text>`;
+    targets.forEach(o=>{ s+=`<rect class="sankey-node fill-${o.c}" x="${W-40-nw}" y="${o.y0}" width="${nw}" height="${o.h}"/>`;
+      s+=`<text class="sankey-node-label" x="${W-40-nw-6}" y="${(o.y0+o.y1)/2-1}" text-anchor="end">${o.l}</text>`;
+      s+=`<text class="sankey-node-val" x="${W-40-nw-6}" y="${(o.y0+o.y1)/2+11}" text-anchor="end">${Math.round(o.v*100)}%</text>`; });
+    svg.innerHTML=s;
+  })();
+
+  /* ── Leaflet map (theme-aware tiles) ─────────────────────── */
+  (function(){
+    if (typeof L === 'undefined') { document.getElementById('map').innerHTML =
+      '<div class="empty-state" style="height:100%">Map library unavailable offline.</div>'; return; }
+    const center=[47.6062,-122.3321];
+    mapObj=L.map('map',{scrollWheelZoom:false,attributionControl:true}).setView(center,9);
+    applyTiles();
+    const cs=getComputedStyle(document.documentElement);
+    const col=n=>cs.getPropertyValue(n).trim()||'#00929F';
+    L.circle(center,{radius:80000,color:col('--tsi-teal'),weight:1.5,dashArray:'6 6',fill:false}).addTo(mapObj);
+    const pin=(lat,lng,c,label)=>L.circleMarker([lat,lng],{radius:6,color:'#fff',weight:2,fillColor:col(c),fillOpacity:1})
+      .addTo(mapObj).bindPopup(label);
+    pin(47.6062,-122.3321,'--tsi-deep-blue','Plant site — Seattle, WA');
+    pin(47.2529,-122.4443,'--tsi-teal','Mill — Tacoma');
+    pin(47.4200,-121.4200,'--tsi-sage','Forest thinning — Cascades foothills');
+    pin(47.8000,-123.1000,'--tsi-sage','Forest thinning — Olympic Peninsula');
+    setTimeout(()=>mapObj.invalidateSize(),200);
+  })();
+</script>
+</body>
+</html>
