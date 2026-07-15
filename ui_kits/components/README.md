@@ -60,8 +60,9 @@ update when you change the style — so that's the quality bar for anything adde
 | **Data display** | `.kpi` / `.kpi-row`, `.kpi-strip`, `.summary-bar` / `.stat-cell`, `.stat-mini`, `.data-table` (sortable, row states, compact, editable cells), `.heat-table`, `.meter`, `.bar-row`, `.legend`, `.footnotes`, `.bullets`, `.feed-item`, `.status-*` |
 | **Data visualization** | `.climatogram` (dual-axis temp/precip), `.sankey` (`.sankey-link` / `.sankey-node`), `.map-wrap` / `.map` (Leaflet), plus shared SVG marks `.fill-*` / `.viz-axis` / `.viz-label` |
 
-The gallery labels every component with its **name and class** next to a live display, so it doubles as
-the class reference. The data-viz samples (climatogram, Sankey, Leaflet catchment map) show how richer
+The gallery labels every component with its **name and class** next to a live display, and each one has a
+collapsible **Markup** snippet you can copy — so `index.html` doubles as the reference and the how-to. A
+**Getting started** panel at the top shows the two `<link>` tags and the dark-mode / token-override pattern. The data-viz samples (climatogram, Sankey, Leaflet catchment map) show how richer
 charts wear the TSI palette — categorical hues are the brand anchors (colorblind-separated per the
 `dataviz` skill's validator) and every mark carries a direct label or legend, never colour alone. The
 Sankey and climatogram are self-contained inline SVG; the map pulls **Leaflet from a CDN** (the one

@@ -31,6 +31,29 @@
   .demo { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center;
     padding: var(--sp-3); background: var(--color-surface); border: var(--border-hairline) solid var(--color-border); border-radius: var(--radius-lg); }
   .demo.col { flex-direction: column; align-items: stretch; }
+  /* Getting started + how-to */
+  .getting-started { background: var(--color-surface); border: var(--border-hairline) solid var(--color-border);
+    border-radius: var(--radius-lg); padding: var(--sp-3); margin: 0 0 var(--sp-5); }
+  .getting-started h3 { font: 500 var(--text-small) var(--font-ui); color: var(--color-heading);
+    text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 var(--sp-2); }
+  .getting-started p { font-size: var(--text-small); color: var(--color-text-secondary); margin: 0 0 var(--sp-2); line-height: 1.6; }
+  .code-wrap { position: relative; }
+  .code-wrap pre { margin: 0; padding: 12px 14px; overflow-x: auto; background: var(--color-bg);
+    border: var(--border-hairline) solid var(--color-border); border-radius: var(--radius-md);
+    font: 400 12px/1.55 var(--font-mono); color: var(--color-text-primary); }
+  .copy-btn { position: absolute; top: 8px; right: 8px; padding: 3px 9px; cursor: pointer;
+    font: 500 10px var(--font-ui); color: var(--color-text-secondary); background: var(--color-surface);
+    border: var(--border-hairline) solid var(--color-border-mid); border-radius: var(--radius-sm); transition: all var(--transition); }
+  .copy-btn:hover { border-color: var(--tsi-teal); color: var(--tsi-teal); }
+  .copy-btn.done { color: var(--tsi-succ-green); border-color: var(--tsi-succ-green); }
+  details.howto { margin-top: var(--sp-2); }
+  details.howto > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px;
+    font: 500 10px var(--font-ui); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.06em;
+    padding: 3px 0; user-select: none; }
+  details.howto > summary::-webkit-details-marker { display: none; }
+  details.howto > summary::before { content: "▸"; font-size: 9px; transition: transform 0.15s; }
+  details.howto[open] > summary::before { transform: rotate(90deg); }
+  details.howto .code-wrap { margin-top: var(--sp-1); }
 </style>
 </head>
 <body data-theme="light">
@@ -53,6 +76,20 @@
     tokens in <strong>components.css</strong> — nothing hardcodes a brand value, so changing a token re-skins
     the whole page. Toggle the theme (top-right) to verify light and dark. Lifted and normalized from the
     TSI Intel pipeline, torrefaction model, and Japan power dashboards.</p>
+
+  <div class="getting-started">
+    <h3>Getting started</h3>
+    <p>Link the base tokens first, then the component library. Then use the classes — every component below
+      has a <strong>Markup</strong> snippet you can expand and copy.</p>
+    <div class="code-wrap"><pre>&lt;link rel="stylesheet" href="colors_and_type.css"&gt;
+&lt;link rel="stylesheet" href="ui_kits/components/components.css"&gt;
+
+&lt;!-- then, anywhere in your page --&gt;
+&lt;button class="btn btn-primary"&gt;Run calculation&lt;/button&gt;</pre></div>
+    <p style="margin:var(--sp-2) 0 0">Dark mode: set <code class="cls">data-theme="dark"</code> on <code class="cls">&lt;body&gt;</code>
+      (or <code class="cls">&lt;html&gt;</code>). Override any component token (e.g. <code class="cls">--btn-radius</code>,
+      <code class="cls">--kpi-value-size</code>) in your own <code class="cls">:root</code> to retune without touching the library.</p>
+  </div>
 
   <!-- PRIMITIVES -->
   <h2 class="sec">Buttons</h2>
@@ -374,6 +411,59 @@
 </aside>
 
 <script>
+  /* ── Auto-generate a copyable "Markup" how-to under each block ── */
+  (function(){
+    const VOID = new Set(['input','img','br','hr','source','meta','link','area','col']);
+    function fmt(node, ind){
+      const pad='  '.repeat(ind);
+      if(node.nodeType===3){ const t=node.textContent.replace(/\s+/g,' ').trim(); return t?pad+t+'\n':''; }
+      if(node.nodeType!==1) return '';
+      const tag=node.tagName.toLowerCase();
+      const attrs=[...node.attributes].map(a=>a.value===''?` ${a.name}`:` ${a.name}="${a.value}"`).join('');
+      if(tag==='svg') return `${pad}<svg${attrs}>…</svg>\n`;
+      if(VOID.has(tag)) return `${pad}<${tag}${attrs}>\n`;
+      const kids=[...node.childNodes];
+      if(kids.filter(k=>k.nodeType===1).length===0){
+        const txt=node.textContent.replace(/\s+/g,' ').trim();
+        return `${pad}<${tag}${attrs}>${txt}</${tag}>\n`;
+      }
+      let s=`${pad}<${tag}${attrs}>\n`;
+      kids.forEach(k=>s+=fmt(k,ind+1));
+      return s+`${pad}</${tag}>\n`;
+    }
+    function snippetFor(block){
+      const head=block.querySelector('.block-head');
+      let node=head?head.nextElementSibling:block.firstElementChild;
+      while(node && node.tagName==='SCRIPT') node=node.nextElementSibling;
+      if(!node) return '';
+      let src = node.classList.contains('demo') ? [...node.children] : [node];
+      if(block.querySelector('#openModal')){
+        ['modal','drawerOv','drawer'].forEach(id=>{ const el=document.getElementById(id); if(el) src.push(el); });
+      }
+      return src.map(n=>fmt(n,0)).join('').trimEnd();
+    }
+    document.querySelectorAll('main .block').forEach(block=>{
+      const code=snippetFor(block);
+      if(!code) return;
+      const det=document.createElement('details'); det.className='howto';
+      const sum=document.createElement('summary'); sum.textContent='Markup';
+      const wrap=document.createElement('div'); wrap.className='code-wrap';
+      const pre=document.createElement('pre'); pre.textContent=code;
+      wrap.appendChild(pre);
+      det.appendChild(sum); det.appendChild(wrap); block.appendChild(det);
+    });
+    document.querySelectorAll('.code-wrap').forEach(w=>{
+      const btn=document.createElement('button'); btn.className='copy-btn'; btn.type='button'; btn.textContent='Copy';
+      btn.addEventListener('click',()=>{
+        const txt=w.querySelector('pre').textContent;
+        if(navigator.clipboard) navigator.clipboard.writeText(txt);
+        btn.textContent='Copied'; btn.classList.add('done');
+        setTimeout(()=>{ btn.textContent='Copy'; btn.classList.remove('done'); },1200);
+      });
+      w.appendChild(btn);
+    });
+  })();
+
   const root = document.body;
   const sw = document.getElementById('themeSwitch');
   let mapTiles = null, mapObj = null;
