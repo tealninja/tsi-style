@@ -55,6 +55,7 @@ update when you change the style — so that's the quality bar for anything adde
 | --- | --- |
 | **Primitives** | `.btn` (+ `-primary/-teal/-sage/-secondary/-ghost/-danger/-sm`, `.btn-hdr`), `.badge` (semantic), `.stage-pill`, `.chip`, `.tag`, `.formula-chip`, `.avatar`, `.spinner`, `.typing-dots` |
 | **Forms** | `.input` `.select` `.textarea` `.checkbox`, `.field` / `.field-label`, `.form-grid*`, `.toggle-row`, `.toggle-group` / `.toggle-opt`, `.slider-row` / `.slider-val`, `.switch` |
+| **Filters** | `.drf` date-range filter (header-anchored popover: `.drf-modes` all/before/after/between + dual-thumb `.drf-slider` / `.drf-thumb` / `.drf-range` over the column's date domain, mono `.drf-readout`). Drag/keyboard wiring in `index.html` (`initDateRange`) is copy-ready. |
 | **Layout** | `.app-header`, `.brand-badge`, `.tabs` / `.tabs-light` / `.tab`, `.toolbar`, `.sidebar` / `.group`, `.card` (+ `.card-collapsible`), `.panel`, `.collapse-section` (accordion), `.subsection`, `.group-header`, `.section-divider` / `.section-label` / `.section-header`, `.banner`, `.empty-state` |
 | **Overlays** | `.modal-overlay` / `.modal`, `.confirm-box`, `.drawer`, `.menu`, `.tip` (tooltip) |
 | **Data display** | `.kpi` / `.kpi-row`, `.kpi-strip`, `.summary-bar` / `.stat-cell`, `.stat-mini`, `.data-table` (sortable, row states, compact, editable cells), `.heat-table`, `.meter`, `.bar-row`, `.legend`, `.footnotes`, `.bullets`, `.feed-item`, `.status-*` |

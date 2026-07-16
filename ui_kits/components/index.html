@@ -337,6 +337,56 @@
     </div>
   </div>
 
+  <!-- DATE-RANGE FILTER -->
+  <h2 class="sec">Date-range filter</h2>
+  <p class="lede" style="margin-bottom:var(--sp-3)">A header-anchored popover for any date column. Pick a mode — all,
+    before, after, between — and drag the dual thumbs across the column's own date domain. In a real table the panel opens
+    from the header cell (position it from the <code>th</code> rect); here it sits inline and filters the sample table live.
+    Every numeric — scale ticks and the window readout — is mono.</p>
+
+  <div class="block">
+    <div class="block-head"><span class="name">Dual-thumb date slider · before / after / between</span><code class="cls">.drf .drf-modes .drf-slider .drf-thumb .drf-range .drf-readout</code></div>
+    <div class="demo" style="display:grid;grid-template-columns:auto 1fr;gap:var(--sp-4);align-items:start">
+      <div class="drf" id="drfDemo">
+        <div class="drf-modes" role="tablist" aria-label="Filter mode">
+          <button class="drf-mode" type="button" data-mode="all">All</button>
+          <button class="drf-mode" type="button" data-mode="before">Before</button>
+          <button class="drf-mode active" type="button" data-mode="between">Between</button>
+          <button class="drf-mode" type="button" data-mode="after">After</button>
+        </div>
+        <div class="drf-scale"><span id="drfMin">—</span><span id="drfMax">—</span></div>
+        <div class="drf-slider" id="drfSlider">
+          <div class="drf-rail"></div>
+          <div class="drf-range" id="drfRange"></div>
+          <div class="drf-thumb lo" id="drfLo" tabindex="0" role="slider" aria-label="Window start"></div>
+          <div class="drf-thumb hi" id="drfHi" tabindex="0" role="slider" aria-label="Window end"></div>
+        </div>
+        <div class="drf-readout" id="drfReadout">—</div>
+        <div class="drf-actions">
+          <button class="btn" type="button" id="drfClear">Clear</button>
+          <button class="btn btn-teal" type="button" id="drfApply">Apply</button>
+        </div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="data-table" id="drfTable">
+          <thead><tr>
+            <th>Opportunity</th>
+            <th class="sortable">Close date <span class="sort-icon">↕</span></th>
+            <th class="num">Value</th>
+          </tr></thead>
+          <tbody>
+            <tr data-date="2026-02-15"><td>Alfanar 3MT TAP</td><td class="cell-mono">2026-02-15</td><td class="num">4,200,000</td></tr>
+            <tr data-date="2026-05-01"><td>Biocarbon retrofit</td><td class="cell-mono">2026-05-01</td><td class="num">1,880,000</td></tr>
+            <tr data-date="2026-06-26"><td>Torreactor island</td><td class="cell-mono">2026-06-26</td><td class="num">2,540,000</td></tr>
+            <tr data-date="2026-09-10"><td>WESP upgrade</td><td class="cell-mono">2026-09-10</td><td class="num">760,000</td></tr>
+            <tr data-date="2027-01-20"><td>Finishing line</td><td class="cell-mono">2027-01-20</td><td class="num">3,110,000</td></tr>
+            <tr data-date="2027-07-01"><td>Commissioning ph.2</td><td class="cell-mono">2027-07-01</td><td class="num">990,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
   <!-- DATA VISUALIZATION -->
   <h2 class="sec">Data visualization</h2>
   <p class="lede" style="margin-bottom:var(--sp-3)">Richer chart samples with TSI-styled containers. Categorical hues are the brand
@@ -581,6 +631,122 @@
     pin(47.4200,-121.4200,'--tsi-sage','Forest thinning — Cascades foothills');
     pin(47.8000,-123.1000,'--tsi-sage','Forest thinning — Olympic Peninsula');
     setTimeout(()=>mapObj.invalidateSize(),200);
+  })();
+
+  /* ── Date-range filter ─────────────────────────────────────────
+     Reusable dual-thumb date slider. Give it the slider element, the
+     domain [minDate, maxDate], and an onChange callback; it returns a
+     small API ({ getState, setMode, reset }). getState() yields
+     { mode, from, to } where from/to are Date objects (or null when a
+     bound is open). Wire the mode buttons + Clear/Apply around it. */
+  function initDateRange(opts) {
+    const { slider, loEl, hiEl, rangeEl, onInput } = opts;
+    const min = +opts.min, max = +opts.max, span = Math.max(1, max - min);
+    let mode = opts.mode || 'between';
+    let lo = 0, hi = 1;                 // normalised positions 0..1
+    const clamp = v => Math.max(0, Math.min(1, v));
+    const posToDate = p => new Date(min + p * span);
+
+    function layout() {
+      loEl.style.left = (lo * 100) + '%';
+      hiEl.style.left = (hi * 100) + '%';
+      rangeEl.style.left = (lo * 100) + '%';
+      rangeEl.style.width = ((hi - lo) * 100) + '%';
+      // A pinned thumb is disabled and greyed for the open-ended modes.
+      loEl.classList.toggle('pinned', mode === 'before');
+      hiEl.classList.toggle('pinned', mode === 'after');
+      if (onInput) onInput(state());
+    }
+    function state() {
+      return {
+        mode,
+        from: mode === 'before' || mode === 'all' ? null : posToDate(lo),
+        to:   mode === 'after'  || mode === 'all' ? null : posToDate(hi),
+      };
+    }
+    function setMode(m) {
+      mode = m;
+      if (m === 'all')    { lo = 0; hi = 1; }
+      if (m === 'before') { lo = 0; }            // low pinned to domain start
+      if (m === 'after')  { hi = 1; }            // high pinned to domain end
+      layout();
+    }
+    function drag(el, isLo) {
+      el.addEventListener('pointerdown', e => {
+        if (el.classList.contains('pinned')) return;
+        el.setPointerCapture(e.pointerId);
+        const rail = slider.getBoundingClientRect();
+        const move = ev => {
+          const p = clamp((ev.clientX - rail.left) / rail.width);
+          if (isLo) lo = Math.min(p, hi); else hi = Math.max(p, lo);
+          layout();
+        };
+        const up = () => { el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); };
+        el.addEventListener('pointermove', move);
+        el.addEventListener('pointerup', up);
+      });
+      el.addEventListener('keydown', e => {
+        if (el.classList.contains('pinned')) return;
+        const step = e.shiftKey ? 0.1 : 0.02;
+        if (e.key === 'ArrowLeft')  { if (isLo) lo = clamp(lo - step); else hi = clamp(Math.max(hi - step, lo)); layout(); e.preventDefault(); }
+        if (e.key === 'ArrowRight') { if (isLo) lo = clamp(Math.min(lo + step, hi)); else hi = clamp(hi + step); layout(); e.preventDefault(); }
+      });
+    }
+    drag(loEl, true); drag(hiEl, false);
+    setMode(mode);
+    return { getState: state, setMode, reset: () => setMode('all') };
+  }
+
+  /* Demo wiring: a live date-range filter over the sample table. */
+  (function(){
+    const panel = document.getElementById('drfDemo');
+    if (!panel) return;
+    const fmtDate = d => d.toISOString().slice(0,10);
+    const rows = [...document.querySelectorAll('#drfTable tbody tr')];
+    const dates = rows.map(r => new Date(r.dataset.date));
+    const min = new Date(Math.min(...dates)), max = new Date(Math.max(...dates));
+    document.getElementById('drfMin').textContent = fmtDate(min);
+    document.getElementById('drfMax').textContent = fmtDate(max);
+
+    let staged = null;    // last state emitted by the slider
+    const readout = document.getElementById('drfReadout');
+    function describe(s) {
+      if (s.mode === 'all') return 'All dates';
+      if (s.mode === 'before') return 'Before ' + fmtDate(s.to);
+      if (s.mode === 'after')  return 'After '  + fmtDate(s.from);
+      return fmtDate(s.from) + ' – ' + fmtDate(s.to);
+    }
+    const dr = initDateRange({
+      slider: document.getElementById('drfSlider'),
+      loEl: document.getElementById('drfLo'),
+      hiEl: document.getElementById('drfHi'),
+      rangeEl: document.getElementById('drfRange'),
+      min, max, mode: 'between',
+      onInput: s => { staged = s; readout.innerHTML = describe(s).replace(/–/, '<span class="drf-dash">–</span>'); },
+    });
+
+    panel.querySelectorAll('.drf-mode').forEach(btn => btn.addEventListener('click', () => {
+      panel.querySelectorAll('.drf-mode').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      dr.setMode(btn.dataset.mode);
+    }));
+
+    function apply(s) {
+      const th = document.querySelector('#drfTable thead th:nth-child(2)');
+      const live = s.mode !== 'all';
+      th.classList.toggle('date-filtered', live);
+      rows.forEach(r => {
+        const d = new Date(r.dataset.date);
+        const okFrom = !s.from || d >= s.from;
+        const okTo   = !s.to   || d <= s.to;
+        r.style.display = (okFrom && okTo) ? '' : 'none';
+      });
+    }
+    document.getElementById('drfApply').addEventListener('click', () => staged && apply(staged));
+    document.getElementById('drfClear').addEventListener('click', () => {
+      panel.querySelectorAll('.drf-mode').forEach(b => b.classList.toggle('active', b.dataset.mode === 'all'));
+      dr.setMode('all'); apply(dr.getState());
+    });
   })();
 </script>
 </body>

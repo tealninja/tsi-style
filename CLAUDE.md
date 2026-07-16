@@ -23,7 +23,7 @@ When you're working in a TSI product repo and you see a `CLAUDE.md` line like *"
 | File | When to read it |
 | --- | --- |
 | `colors_and_type.css` | Whenever you need a color, font, spacing, or radius value. Link it first; it's the base-token source of truth. Copy the `:root` block into standalone HTML artifacts. |
-| `ui_kits/components/components.css` | The extensible component library — buttons, badges, inputs, tables, KPIs, cards, modals, drawers, etc. Link it after `colors_and_type.css`. Token-driven; nothing hardcoded. |
+| `ui_kits/components/components.css` | The extensible component library — buttons, badges, inputs, tables, KPIs, cards, modals, drawers, the `.drf` date-range column filter, etc. Link it after `colors_and_type.css`. Token-driven; nothing hardcoded. |
 | `ui_kits/components/index.html` | Living gallery of every component in light + dark. Open in a browser. |
 | `TSI Style Guide.html` | Full visual reference — open in browser to see live components. |
 | `TSI Slide Templates.html` + `slide-templates.css` | Slide layouts for decks. |

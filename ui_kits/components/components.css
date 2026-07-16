@@ -89,6 +89,14 @@
   --modal-radius:     var(--radius-lg);
   --modal-scrim:      color-mix(in srgb, var(--tsi-deep-slate) 65%, transparent);
   --drawer-w:         520px;
+
+  /* Date-range filter (header-anchored popover + dual-thumb slider) */
+  --drf-width:        272px;
+  --drf-accent:       var(--tsi-teal);
+  --drf-track-h:      3px;
+  --drf-track-bg:     var(--color-border-mid);
+  --drf-thumb-size:   13px;
+  --drf-radius:       var(--radius-lg);
 }
 
 /* Component tokens that alias a theme-flipping semantic token must be
@@ -101,6 +109,7 @@
   --input-bg:     var(--color-surface);
   --card-border:  var(--border-hairline) solid var(--color-border);
   --input-border: 1px solid var(--color-border-mid);
+  --drf-track-bg: var(--color-border-mid);
 }
 
 /* ============================================================
@@ -332,6 +341,76 @@
 .toolbar-search .input { padding-left: 32px; }
 .toolbar-search svg { position: absolute; left: 9px; top: 50%; transform: translateY(-50%); opacity: 0.4; pointer-events: none; }
 .toolbar-count { margin-left: auto; font: italic 400 var(--text-label) var(--font-ui); color: var(--color-text-muted); }
+
+/* ── Date-range filter ────────────────────────────────────────
+   Header-anchored popover for filtering a date column: pick a mode
+   (all / before / after / between) and drag a dual-thumb slider whose
+   scale is the column's own date domain. The two thumbs and the mode
+   toggle stay in sync — "before" pins the low thumb to the domain
+   start, "after" pins the high thumb to the domain end, "between"
+   frees both. All numerics (readouts, scale ticks) are mono.
+
+   Markup shape (behaviour is wired in JS — see index.html demo):
+     .drf                     popover container
+       .drf-modes             segmented all/before/after/between
+       .drf-scale             top rail of domain dates (mono)
+       .drf-slider            the track; contains:
+         .drf-rail            full-width base line
+         .drf-range           highlighted selected span
+         .drf-thumb.lo/.hi    draggable handles
+       .drf-readout           "from — to" mono summary
+       .drf-actions           .btn Clear / Apply
+   Anchor it under the header cell with .drf-anchored (position:fixed,
+   set top/left in JS from the th's bounding rect).                   */
+.drf {
+  width: var(--drf-width);
+  background: var(--color-surface);
+  border: var(--border-hairline) solid var(--color-border-mid);
+  border-radius: var(--drf-radius);
+  padding: var(--sp-3);
+  font-family: var(--font-ui);
+}
+.drf-anchored { position: fixed; z-index: 10000; }
+
+.drf-modes { display: inline-flex; width: 100%; padding: 2px; margin-bottom: var(--sp-3);
+  border-radius: var(--radius-md); background: color-mix(in srgb, var(--tsi-charcoal) 8%, transparent); }
+[data-theme="dark"] .drf-modes { background: rgba(255,255,255,0.08); }
+.drf-mode { flex: 1; padding: 5px 0; border: none; background: transparent; border-radius: var(--radius-sm);
+  font: 500 var(--text-label) var(--font-ui); color: var(--color-text-secondary); cursor: pointer;
+  transition: all var(--transition); }
+.drf-mode:hover:not(.active) { color: var(--color-heading); }
+.drf-mode.active { background: var(--drf-accent); color: #fff; }
+[data-theme="dark"] .drf-mode.active { background: var(--tsi-teal-dark); color: #0a1420; }
+
+/* Domain scale — start / end labels above the slider */
+.drf-scale { display: flex; justify-content: space-between; margin-bottom: 6px;
+  font: 400 9px var(--font-mono); color: var(--color-text-muted); }
+
+/* Dual-thumb slider */
+.drf-slider { position: relative; height: var(--drf-thumb-size); margin: 0 calc(var(--drf-thumb-size) / 2) var(--sp-2); }
+.drf-rail { position: absolute; top: 50%; left: calc(var(--drf-thumb-size) / -2); right: calc(var(--drf-thumb-size) / -2);
+  height: var(--drf-track-h); transform: translateY(-50%); border-radius: var(--radius-sm); background: var(--drf-track-bg); }
+.drf-range { position: absolute; top: 50%; height: var(--drf-track-h); transform: translateY(-50%);
+  border-radius: var(--radius-sm); background: var(--drf-accent); }
+.drf-thumb { position: absolute; top: 50%; width: var(--drf-thumb-size); height: var(--drf-thumb-size);
+  margin-left: calc(var(--drf-thumb-size) / -2); transform: translateY(-50%); border-radius: 50%;
+  background: var(--color-surface); border: 2px solid var(--drf-accent); cursor: grab; touch-action: none;
+  transition: border-color var(--transition); }
+.drf-thumb:active { cursor: grabbing; }
+.drf-thumb:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 2px; }
+.drf-thumb.pinned { border-color: var(--color-border-mid); cursor: default; opacity: 0.55; }
+
+/* Live readout of the selected window */
+.drf-readout { text-align: center; margin-bottom: var(--sp-3);
+  font: 500 var(--text-small) var(--font-mono); color: var(--color-heading); }
+.drf-readout .drf-dash { color: var(--color-text-muted); margin: 0 4px; }
+
+.drf-actions { display: flex; gap: var(--sp-2); }
+.drf-actions .btn { flex: 1; padding: var(--sp-2) 0; }
+
+/* Header-cell indicator when a date filter is live */
+.data-table thead th.date-filtered { background: var(--tsi-teal); }
+.data-table thead th.date-filtered .sort-icon { opacity: 1; }
 
 /* Sidebar (control column) */
 .sidebar { display: flex; flex-direction: column; overflow: hidden;
