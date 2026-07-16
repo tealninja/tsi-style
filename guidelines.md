@@ -35,7 +35,7 @@
 | Frontend (app) | SvelteKit or React/Vite | When graduation is triggered |
 | Language | TypeScript | Preferred; JS acceptable for simple tools |
 | Styling | CSS variables | No Tailwind unless explicitly requested |
-| Font | Open Sans | TSI default |
+| Font | Inter + DM Serif Display + JetBrains Mono | Inter (UI/body), DM Serif Display (display headings), JetBrains Mono (numbers). Aptos in Office docs only. See the design system. |
 
 ### Framework Graduation Triggers
 Graduate from single-file HTML to SvelteKit or React/Vite when **any** of the following are true:
@@ -67,13 +67,13 @@ All shared components live in **`tsi-style`** on GitHub (`tealninja/tsi-style`).
 1. **Always check the component library first** before building any UI element.
 2. If a suitable component exists — use it. Do not re-implement.
 3. If a new component is needed — build it to be **generic and extensible**, not project-specific.
-4. New components go into **`tsi-style/staging/`** with a usage example and a note on which project it came from.
-5. When GitHub MCP is active, Claude **automatically opens a PR** to `tsi-style/staging` for any new component, including:
-   - The component file
-   - A usage example
+4. New shared components go into **`ui_kits/components/components.css`** (base tokens in `colors_and_type.css`), with a live demo added to the `ui_kits/components/index.html` gallery and a note on which project it came from.
+5. When GitHub MCP is active, Claude **automatically opens a PR** to `tealninja/tsi-style` for any new component, including:
+   - The component (added to `components.css`)
+   - A gallery demo in `index.html`
    - A note on the originating project
-6. Promotion from `staging/` to `components/` requires a manual review and merge by John.
-7. Staged components **are usable** in projects before promotion.
+6. Merge to `main` requires a manual review and merge by John.
+7. Components on a feature branch **are usable** in projects before merge.
 
 ### Component Rules
 - Every component must accept props/config — no hardcoded values.
@@ -254,9 +254,9 @@ Run this before rewriting any graduated single-file HTML app into a framework:
 ## 12. GitHub Workflow
 
 - Component library lives at `tealninja/tsi-style`
-- New components → PR to `tsi-style/staging` (auto-opened by Claude when GitHub MCP active)
-- Staging → main requires manual review and merge by John
-- Guidelines and CLAUDE.md live in repo root
+- New components → PR to `tealninja/tsi-style` (`ui_kits/components/`), auto-opened by Claude when GitHub MCP active
+- Merge to `main` requires manual review and merge by John
+- `guidelines.md` and `CLAUDE.md` live in repo root
 - Git history is the version record — no inline version headers in files
 
 ---
@@ -269,10 +269,13 @@ Run this before rewriting any graduated single-file HTML app into a framework:
 | Teal | `#00929F` |
 | Sage | `#809848` |
 | Charcoal | `#404040` |
-| White | `#FFFFFF` |
-| Font | Open Sans |
+| Warm white | `#FAF8F4` |
+| White (surface) | `#FFFFFF` |
+| Font — UI/body | Inter |
+| Font — display | DM Serif Display |
+| Font — numbers | JetBrains Mono |
 
-Full brand tokens and CSS variables live in `tsi-style/styles/tokens.css`.
+Full brand tokens and CSS variables live in `colors_and_type.css` (root); the component library is `ui_kits/components/components.css`.
 
 ---
 
