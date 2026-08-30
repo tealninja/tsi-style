@@ -1,0 +1,22 @@
+{
+  "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
+
+  // Assets-only Worker (no server script), so `main` is intentionally omitted.
+  // `npx wrangler deploy` uploads this directory as static assets, filtered by
+  // .assetsignore, and serves them from Cloudflare's edge.
+  "name": "tsi-style",
+  "compatibility_date": "2026-08-01",
+
+  "assets": {
+    "directory": "."
+  },
+
+  // Binds tsi-style.bodhistoys.com to this Worker. wrangler creates the
+  // DNS record on first deploy — the hostname must have no existing CNAME
+  // record, which it does not. If the deploy errors here, comment this block
+  // out, deploy, then add the domain under Workers > tsi-style >
+  // Settings > Domains & Routes > Add > Custom Domain.
+  "routes": [
+    { "pattern": "tsi-style.bodhistoys.com", "custom_domain": true }
+  ]
+}

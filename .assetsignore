@@ -1,0 +1,10 @@
+# gitignore-style denylist. Workers Static Assets does not support negation (!),
+# so anything that must not be served publicly is listed explicitly.
+.git/
+.wrangler/
+node_modules/
+wrangler.jsonc
+wrangler.toml
+.assetsignore
+.gitignore
+*.md
